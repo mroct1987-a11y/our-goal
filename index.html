@@ -135,11 +135,153 @@ h2{font-size:26px;margin:0 0 6px}h2:after{background:var(--gold)}.bt{margin:34px
 .gftnow{color:#9fb8ac;font-weight:400;margin-inline-start:auto;white-space:nowrap;overflow:hidden;
  text-overflow:ellipsis;max-width:180px}
 @media(max-width:560px){.gftnow{display:none}}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet"></head><body><div id="draftbar" style="display:none;background:#3a2f12;color:#f0cd7e;text-align:center;padding:6px;font-size:13px">أنت ترى مسودة محفوظة في هذا المتصفح فقط. الزوار لا يرونها حتى تنشر ملف settings.json.</div>
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet"><style>
+/* ================= our-goal v1.0.14 — invoices (الفواتير) ================= */
+#invoices .iv-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:2px 0 18px}
+#invoices .iv-bar h2{margin:0;font-size:26px}
+#invoices .iv-bar .iv-sub{color:var(--mu);font-size:13px;margin:4px 0 0}
+.iv-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.iv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:0 0 16px}
+.iv-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.iv-stat span{display:block;font-size:12px;color:var(--mu);margin-bottom:2px}
+.iv-stat b{font-size:21px;font-weight:800;color:var(--gold2);letter-spacing:.3px}
+.iv-stat.ok b{color:#2e9e6b}.iv-stat.no b{color:#d1534b}
+.iv-filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.iv-filters input{flex:1;min-width:220px;margin:0}
+.iv-filters select{width:auto;min-width:150px;margin:0}
+.iv-scroll{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.iv-list{width:100%;border-collapse:collapse;font-size:14px}
+.iv-list th{text-align:right;font-size:12px;font-weight:600;color:var(--mu);padding:12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card2)}
+.iv-list td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.iv-list tr:last-child td{border-bottom:0}
+.iv-list tbody tr:hover td{background:var(--hov)}
+.iv-list .iv-no{font-weight:800;letter-spacing:.4px;direction:ltr;text-align:right;display:inline-block}
+.iv-list .iv-who b{display:block;font-weight:700}
+.iv-list .iv-who small,.iv-list .iv-cell small{color:var(--mu);font-size:11.5px}
+.iv-num{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.iv-chip{display:inline-block;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.iv-chip.paid{background:rgba(46,158,107,.14);color:#2e9e6b;border:1px solid rgba(46,158,107,.35)}
+.iv-chip.part{background:rgba(212,168,75,.14);color:#b8892a;border:1px solid rgba(212,168,75,.4)}
+.iv-chip.unpaid{background:rgba(209,83,75,.13);color:#d1534b;border:1px solid rgba(209,83,75,.32)}
+.iv-mini{background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:9px;padding:6px 10px;font-size:12.5px;font-family:inherit;cursor:pointer;font-weight:600}
+.iv-mini:hover{border-color:var(--gold);color:var(--gold2)}
+.iv-mini.dg:hover{border-color:#d1534b;color:#d1534b}
+.iv-empty{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center}
+.iv-empty .iv-ic{font-size:44px;line-height:1}
+.iv-empty h3{margin:10px 0 6px;font-size:19px}
+.iv-empty p{color:var(--mu);font-size:13.5px;margin:0 0 16px}
+/* ---------- editor ---------- */
+.iv-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+.iv-card h3{margin:0 0 12px;font-size:15px;color:var(--gold2);font-weight:700;letter-spacing:.2px}
+.iv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
+.iv-grid label,.iv-fld{display:block;font-size:12px;color:var(--mu);margin:0 0 2px}
+.iv-grid input,.iv-grid select{margin:0 0 2px}
+.iv-wide{grid-column:1/-1}
+.iv-tbl-edit{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.iv-tbl-edit input{min-width:0}
+.iv-tbl-x{overflow-x:auto}
+.iv-tbl-edit th{font-size:11.5px;color:var(--mu);font-weight:600;text-align:right;padding:0 6px 6px}
+.iv-tbl-edit td{padding:3px 6px;vertical-align:middle}
+.iv-tbl-edit input{margin:0}
+.iv-tbl-edit .iv-amt{font-weight:700;direction:ltr;text-align:right;white-space:nowrap;padding-inline-start:8px}
+.iv-tbl-edit .iv-c{width:70px}
+.iv-tbl-edit .iv-c2{width:100px}
+.iv-tbl-edit .iv-x{width:34px}
+.iv-sums{display:flex;justify-content:flex-end;margin-top:10px}
+.iv-sums table{border-collapse:collapse;font-size:13.5px;min-width:250px}
+.iv-sums td{padding:5px 8px}
+.iv-sums td:first-child{color:var(--mu)}
+.iv-sums td:last-child{text-align:left;font-weight:700;direction:ltr;white-space:nowrap}
+.iv-sums tr.grand td{border-top:1px solid var(--line);font-size:16px;padding-top:9px}
+.iv-sums tr.grand td:last-child{color:var(--gold2)}
+/* ---------- preview stage ---------- */
+.iv-stage{background:#dfe4ea;border-radius:18px;padding:20px;overflow:auto}
+.iv-paper{width:210mm;margin:0 auto}
+@media(max-width:860px){.iv-paper{zoom:.62}}
+@media(max-width:560px){.iv-paper{zoom:.44}}
+#invPrint{display:none}
+/* ---------- the invoice sheet (screen + print) ---------- */
+.inv-sheet{display:flex;flex-direction:column;background:#fff;color:#14213d;width:210mm;min-height:297mm;box-sizing:border-box;padding:14mm 14mm 16mm;
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;font-size:10.5pt;line-height:1.55;
+  box-shadow:0 16px 44px rgba(20,33,61,.22);position:relative;overflow:hidden}
+.inv-sheet *{box-sizing:border-box}
+.inv-sheet>*{flex:0 0 auto}
+.inv-band{position:absolute;top:0;left:0;right:0;height:5mm;background:var(--gold,#1f9d73)}
+.inv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;padding-bottom:5mm;border-bottom:2px solid #14213d;margin-top:3mm}
+.inv-brand{display:flex;gap:4mm;align-items:center;min-width:0;flex:0 1 auto}
+.inv-brand img{display:block;width:auto;height:auto;max-width:40mm;max-height:15mm;object-fit:contain;background:transparent;border:0;padding:0;border-radius:0;box-shadow:none;flex:0 0 auto}
+.inv-brand b{display:block;font-size:17pt;font-weight:800;letter-spacing:.2px;line-height:1.25}
+.inv-brand small{display:block;color:#5d6b82;font-size:8.5pt}
+.inv-tag{text-align:left;flex:0 0 auto}
+.inv-tag .iven{font-size:8.5pt;letter-spacing:4px;color:#8a97a8;font-weight:700;direction:ltr;text-align:left}
+.inv-tag h1{font-size:24pt;margin:0;font-weight:800;letter-spacing:1px;line-height:1.1}
+.inv-meta{margin-top:1.6mm;font-size:8.5pt;color:#5d6b82;display:flex;justify-content:space-between;gap:4mm;width:60mm}
+.inv-meta span:first-child{color:#8a97a8;text-align:right}
+.inv-meta b{color:#14213d;font-weight:700;direction:ltr}
+.inv-parties{display:flex;gap:10mm;margin:7mm 0 5mm}
+.inv-party{flex:1;min-width:0}
+.inv-party .ivlbl{font-size:7.5pt;letter-spacing:1.5px;color:#8a97a8;font-weight:700;margin-bottom:2mm;text-transform:uppercase}
+.inv-party b{font-size:11pt;display:block;margin-bottom:1mm}
+.inv-party div{font-size:9pt;color:#3c4a60;word-break:break-word}
+.inv-party div.ivmu{color:#7b8899}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:2mm}
+.inv-tbl th{background:#f2f5f8;color:#14213d;font-size:8pt;letter-spacing:.6px;font-weight:700;padding:2.6mm 2.6mm;text-align:right;border-bottom:1.5px solid #14213d}
+.inv-tbl td{padding:2.6mm;border-bottom:1px solid #e6eaef;vertical-align:top}
+.inv-tbl tbody tr:nth-child(even) td{background:#fafbfc}
+.inv-tbl .ivitem b{font-weight:700}
+.inv-tbl .ivdesc{font-size:8pt;color:#7b8899;margin-top:.6mm}
+.inv-tbl .ivnum{width:10mm;color:#9aa6b5;font-size:8.5pt}
+.inv-tbl td.ivqty,.inv-tbl td.ivprice,.inv-tbl td.ivamt{width:23mm;text-align:right;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inv-tbl td.ivqty{width:16mm;text-align:center}
+.inv-tbl tfoot td{background:none;border:0;padding:0}
+.inv-foot{display:flex;justify-content:space-between;gap:8mm;margin-top:6mm;align-items:flex-start}
+.inv-notes{flex:1;font-size:8.5pt;color:#5d6b82;min-width:0}
+.inv-notes b{display:block;color:#14213d;font-size:8pt;letter-spacing:1px;margin-bottom:1.5mm;text-transform:uppercase}
+.inv-notes p{margin:0 0 3mm}
+.inv-pay{margin-top:3mm;background:#f6f8fa;border:1px solid #e6eaef;border-right:2.5px solid var(--gold,#1f9d73);border-radius:2mm;padding:2.6mm 3mm;font-size:8.5pt;color:#3c4a60}
+.inv-pay b{display:block;color:#14213d;font-size:8pt;letter-spacing:1px;margin-bottom:1mm}
+.inv-sum{width:74mm;flex:0 0 auto}
+.inv-sum div{display:flex;justify-content:space-between;padding:1.4mm 0;font-size:9pt;color:#3c4a60}
+.inv-sum div span:last-child{direction:rtl;font-variant-numeric:tabular-nums;font-weight:600;color:#14213d}
+.inv-sum .ivtot{border-top:1.5px solid #14213d;margin-top:1.5mm;padding-top:2.6mm;font-size:12.5pt;font-weight:800;color:#14213d}
+.inv-sum .ivtot span:last-child{color:var(--gold,#1f9d73);font-weight:800;font-size:13pt}
+.inv-sum .ivbal{color:#b3261e}
+.inv-sum .ivbal span:last-child{color:#b3261e}
+.inv-stamp{position:absolute;top:44mm;left:12mm;transform:rotate(-12deg);border:2.5px solid #b3261e;color:#b3261e;
+  border-radius:2mm;padding:1.5mm 5mm;font-size:12pt;font-weight:800;letter-spacing:2px;opacity:.55;display:none}
+.inv-sheet.paid .inv-stamp{display:none}
+.inv-pfoot{margin-top:auto;padding-top:3mm;border-top:1px solid #e6eaef;display:flex;justify-content:space-between;gap:6mm;font-size:7.5pt;color:#8a97a8}
+.inv-pfoot b{color:#5d6b82;font-weight:700}
+/* ---------- print ---------- */
+@page{size:A4;margin:12mm 13mm 18mm}
+@media print{
+  html,body{background:#fff!important}
+  body>*{display:none!important}
+  #invPrint{display:block!important}
+  #invPrint .inv-sheet{display:block;position:relative;width:auto;min-height:265mm;margin:0;padding:0 0 10mm;box-shadow:none;overflow:visible}
+  #invPrint .inv-band{position:static;height:4mm;margin:0 0 7mm;border-radius:0}
+  #invPrint .inv-tbl thead{display:table-header-group}
+  #invPrint .inv-tbl tr{page-break-inside:avoid}
+  #invPrint .inv-foot,#invPrint .inv-parties,#invPrint .inv-sum{page-break-inside:avoid}
+  #invPrint .inv-pfoot{position:absolute;bottom:0;left:0;right:0;margin:0;padding:3mm 0 0;border-top:1px solid #e6eaef}
+}
+
+.iv-oref{color:var(--gold2);font-weight:700;font-size:11px}
+
+.iv-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px auto 0;max-width:820px;text-align:right}
+@media(max-width:700px){.iv-paths{grid-template-columns:1fr}}
+.iv-path{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.iv-path b{font-size:15px}
+.iv-path span{color:var(--mu);font-size:13px;line-height:1.65}
+.iv-badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e9f6ef;color:#127a4b;margin-inline-start:10px;vertical-align:middle;white-space:nowrap}
+.iv-badge.man{background:#fdf1dd;color:#8a5b00}
+
+</style>
+</head><body><div id="draftbar" style="display:none;background:#3a2f12;color:#f0cd7e;text-align:center;padding:6px;font-size:13px">أنت ترى مسودة محفوظة في هذا المتصفح فقط. الزوار لا يرونها حتى تنشر ملف settings.json.</div>
 <div id="topbar"><span>اطلب الآن وتصلك التفاصيل على واتساب</span><span class="tb2">دفع بفوري · المحافظ الإلكترونية · إنستا باي</span></div>
 <header><button class="hb" id="menubtn" title="القائمة" aria-label="القائمة" onclick="toggleMenu()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i id="mdot" style="display:none;color:#e05a3a;font-style:normal">●</i></button><a class="logo" id="brand" href="#/"></a>
 <form id="sf" onsubmit="return goSearch()"><input id="sq" placeholder="ابحث عن تطبيق أو باقة" autocomplete="off"><button type="submit" aria-label="بحث"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button></form>
-<div class="hact"><button class="hb" id="admbtn" title="لوحة التحكم" onclick="openAdmin()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>لوحة التحكم</span></button><button class="hb" id="accbtn" title="حسابي" onclick="openAcc()"></button><button class="hb" id="trkbtn" title="تتبع طلبك" onclick="openTrack()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg><span>تتبع طلبك</span></button><button class="hb" id="ordbtn" title="طلباتي" style="display:none" onclick="openOrders()"></button><button class="hb cartb" title="السلة" onclick="openCart()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.5h10.6L21 7H6"/></svg><span class="ctxt">السلة</span><b id="cc">0</b></button></div><div id="mnu"></div></header>
+<div class="hact"><button class="hb" id="invbtn" title="الفواتير" onclick="location.hash='#/invoices'"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg><span>الفواتير</span></button><button class="hb" id="admbtn" title="لوحة التحكم" onclick="openAdmin()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>لوحة التحكم</span></button><button class="hb" id="accbtn" title="حسابي" onclick="openAcc()"></button><button class="hb" id="trkbtn" title="تتبع طلبك" onclick="openTrack()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg><span>تتبع طلبك</span></button><button class="hb" id="ordbtn" title="طلباتي" style="display:none" onclick="openOrders()"></button><button class="hb cartb" title="السلة" onclick="openCart()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.5h10.6L21 7H6"/></svg><span class="ctxt">السلة</span><b id="cc">0</b></button></div><div id="mnu"></div></header>
 <nav id="cats"><a href="#/school" data-r="school" id="nav_school"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg><span>المدرسة</span></a><a href="#/teacher" data-r="teacher" id="nav_teacher"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M8 20l4-5 4 5"/></svg><span>المعلم</span></a><a href="#/bundles" data-r="bundles" id="nav_bundles"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-4 0M12 8c2-4 6-3 4 0"/></svg><span>الباقات</span></a><a href="#/gift" data-r="gift" id="nav_gift"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>هدية لكم</span></a><a href="#/ai" data-r="ai" id="nav_ai"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg><span>الذكاء الاصطناعي</span></a><a href="#/how" data-r="how" id="nav_how"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>كيف تطلب</span></a><a href="#/faq" data-r="faq" id="nav_faq"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg><span>الأسئلة</span></a></nav>
 <div class="page on" id="home">
 <div class="homegrid"><div class="sidecats"><a href="#/school" data-sc="school"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg><span>المدرسة</span></a><a href="#/teacher" data-sc="teacher"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M8 20l4-5 4 5"/></svg><span>المعلم</span></a><a href="#/bundles" data-sc="bundles"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-4 0M12 8c2-4 6-3 4 0"/></svg><span>الباقات</span></a><a href="#/gift" data-sc="gift"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>هدية لكم</span></a><a href="#/ai" data-sc="ai"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg><span>الذكاء الاصطناعي</span></a><a href="#/how" data-sc="how"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>كيف تطلب</span></a></div>
@@ -569,9 +711,11 @@ function tab(n){document.getElementById('p1').style.display=n==1?'grid':'none';d
 <details><summary>كيف أدفع؟</summary><p class="note">بعد إرسال الطلب على واتساب نرسل لك طريقة الدفع التي اخترتها، وبعد التحويل ترسل صورة الإيصال.</p></details>
 <details><summary>هل بياناتي آمنة؟</summary><p class="note">بيانات مدرستك تبقى على جهازك، والعرض هنا ببيانات تجريبية فقط.</p></details>
 <details><summary>هل يوجد دعم بعد الشراء؟</summary><p class="note">نعم، عبر واتساب مباشرة.</p></details></section>
+<section class="page" id="invoices"><div class="crumb"><a href="#/">الرئيسية</a> › <span>الفواتير</span></div><div id="invBody"></div></section>
 <section class="page" id="admin"><div id="adm"></div></section>
 <footer id="foot"></footer>
 
+<div id="invPrint"></div>
 <div id="ov" onclick="closeAll()"></div>
 <aside id="dr"><div class="dh"><span>🛒 سلتك</span><span style="cursor:pointer" onclick="closeAll()">✕</span></div>
 <div class="db"><div id="items"></div><div class="tot"><span>الإجمالي</span><span id="tot">0 ج.م</span></div>
@@ -779,7 +923,7 @@ if(atab=="gen")h+=`<div class="ctl">${fld("اسم المتجر","store",C.store)
 if(atab=="apps")h+=C.apps.map((a,i)=>`<details class="ctl" style="margin-bottom:10px"><summary>${esc(a.i)} ${esc(a.n)} · ${a.p} ج.م ${a.on?"":"(مخفي)"}</summary>${fld("الاسم",`apps.${i}.n`,a.n)}${fld("الأيقونة (إيموجي)",`apps.${i}.i`,a.i)}${fld("الوصف",`apps.${i}.d`,a.d)}${fld("رابط فيديو العرض (يوتيوب / تيك توك / أي رابط، اختياري)",`apps.${i}.v`,a.v||"")}<label>المزايا (كل سطر ميزة)</label><textarea data-p="apps.${i}.f" data-a="1">${esc(a.f.join("\n"))}</textarea>${fld("السعر (ج.م)",`apps.${i}.p`,a.p,"n")}<label>القسم</label><select data-p="apps.${i}.s"><option value="school" ${a.s=="school"?"selected":""}>المدرسة</option><option value="teacher" ${a.s=="teacher"?"selected":""}>المعلم</option></select>${chk("ظاهر في الموقع",`apps.${i}.on`,a.on)}<button class="b" onclick="if(confirm('حذف؟')){C.apps.splice(${i},1);persist();drawAdmin()}">حذف التطبيق</button></details>`).join("")+`<button class="b p" onclick="C.apps.push({id:'a'+Date.now(),s:'school',i:'🆕',n:'تطبيق جديد',d:'',f:[],p:0,on:true});persist();drawAdmin()">+ إضافة تطبيق</button>`;
 if(atab=="bun")h+=C.bundles.map((b,i)=>`<details class="ctl" style="margin-bottom:10px"><summary>${esc(b.i)} ${esc(b.n)} · ${bp(b)} ج.م ${b.on?"":"(مخفية)"}</summary>${fld("الاسم",`bundles.${i}.n`,b.n)}${fld("الأيقونة",`bundles.${i}.i`,b.i)}${fld("الوصف",`bundles.${i}.d`,b.d)}${fld("نسبة الخصم %",`bundles.${i}.off`,b.off,"n")}${fld("سعر ثابت (اتركه 0 ليُحسب تلقائياً من الخصم)",`bundles.${i}.p`,b.p,"n")}<label>التطبيقات داخل الباقة</label>${C.apps.map(a=>`<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" style="width:auto;margin:0" data-b="${i}:${a.id}" ${b.ids.includes(a.id)?"checked":""}> ${esc(a.n)}</label>`).join("")}${chk("ظاهرة في الموقع",`bundles.${i}.on`,b.on)}<button class="b" onclick="if(confirm('حذف؟')){C.bundles.splice(${i},1);persist();drawAdmin()}">حذف الباقة</button></details>`).join("")+`<button class="b p" onclick="C.bundles.push({id:'b'+Date.now(),i:'🎁',n:'باقة جديدة',d:'',ids:[],off:10,p:0,on:true});persist();drawAdmin()">+ إضافة باقة</button>`;
 if(atab=="pay"){payNorm();const pv=getPv();h+=`<p class="note" style="color:var(--gold2)">🔒 الرقم أو بيانات التحويل لكل طريقة سرّية: لا تدخل ملف settings.json ولا «نشر الإعدادات». تُحفظ في هذا المتصفح، وإذا كان الخادم متصلاً تُحفظ عليه أيضاً (تظهر فقط لمن يُتمّ طلباً ولمن يدخل لوحة التحكم). إن تركت الحقل فارغاً لطرق المحافظ يُستخدم الرقم الافتراضي ${DEFNUM}. إنستاباي له عنوان ولينك افتراضيان محفوظان في الكود.</p><p class="note">«الملاحظة القصيرة» عامة (يراها كل الزوار): لا تكتب فيها أرقاماً.</p><p class="note" id="pvst"></p>`+C.pay.map((p,i)=>`<div class="ctl" style="margin-bottom:10px"><div class="row" style="align-items:center"><b>${i+1}</b>${chk("مفعّلة",`pay.${i}.on`,p.on)}<button class="b" onclick="payMove(${i},-1)" ${i?"":"disabled"}>▲</button><button class="b" onclick="payMove(${i},1)" ${i<C.pay.length-1?"":"disabled"}>▼</button><button class="b" onclick="payDel(${i})">🗑 حذف</button></div>${fld("اسم الطريقة",`pay.${i}.n`,p.n)}<label>النوع</label><select data-p="pay.${i}.k"><option value="wallet" ${p.k!="bank"?"selected":""}>محفظة / إنستاباي (رقم)</option><option value="bank" ${p.k=="bank"?"selected":""}>تحويل بنكي / شركات (بيانات حساب أو فاتورة)</option></select>${fld("ملاحظة قصيرة تظهر للعميل (عامة)",`pay.${i}.t`,p.t||"")}<label>🔒 الرقم أو بيانات التحويل (سري)${p.k=="bank"?"":" — الافتراضي "+(DEFPV[p.id]?DEFPV[p.id].d:DEFNUM)}</label><textarea data-pd="${esc(p.id)}" style="min-height:64px" placeholder="${p.k=="bank"?"اسم البنك، رقم الحساب/IBAN، اسم المستفيد":"01xxxxxxxxx"}">${esc((pv[p.id]||{}).d||"")}</textarea><label>🔗 لينك الدفع (اختياري، سري، https فقط)${DEFPV[p.id]?" — الافتراضي مضبوط":""}</label><input data-pl="${esc(p.id)}" dir="ltr" value="${esc((pv[p.id]||{}).l||"")}" placeholder="${esc(DEFPV[p.id]?DEFPV[p.id].l:"https://...")}"></div>`).join("")+`<button class="b p" onclick="payAdd()">+ إضافة طريقة دفع</button>`}
-if(atab=="ord"){const srv=!!apiBase(),l=srv?srvOrders:getOrders();h+=`<div class="ctl"><p class="note">${srv?"الطلبات محفوظة على الخادم وتظهر من أي جهاز. تغيير الحالة يراه العميل في صفحة التتبع.":"تجريبي: تظهر هنا الطلبات المحفوظة في هذا المتصفح فقط. اربط الخادم لحفظ الطلبات ورؤيتها من أي جهاز."}</p>${srv?`<div class="row"><button class="b" onclick="loadSrv()">🔄 تحديث</button><span class="note">${esc(srvMsg)}</span></div>`:""}`+(l.length?l.map(o=>`<div class="ctl" style="margin:8px 0"><b>${esc(o.no)}</b> · ${esc(o.name)} · ${o.total} ج.م<br><select onchange="setSt2('${o.no}',this.value)">${Object.keys(ST).map(k=>`<option value="${k}" ${o.st==k?"selected":""}>${ST[k][1]}</option>`).join("")}</select><div class="note">${esc(o.phone)} · ${new Date(o.ts).toLocaleString("ar-EG")}${o.user?" · حساب: "+esc(o.user):""}</div><details><summary class="note">معاينة رسالة التأكيد</summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:#0b0f14;padding:10px;border-radius:8px">${esc(confMsg(o))}</pre></details><div class="row"><button class="b p" onclick="copyConf('${o.no}')">📋 نسخ رسالة التأكيد</button><button class="b" onclick="waConf('${o.no}')">فتح واتساب العميل</button></div></div>`).join(""):`<p class="note">${srvMsg?"":"لا توجد طلبات."}</p>`)+`</div>`}
+if(atab=="ord"){const srv=!!apiBase(),l=srv?srvOrders:getOrders();h+=`<div class="ctl"><p class="note">${srv?"الطلبات محفوظة على الخادم وتظهر من أي جهاز. تغيير الحالة يراه العميل في صفحة التتبع.":"تجريبي: تظهر هنا الطلبات المحفوظة في هذا المتصفح فقط. اربط الخادم لحفظ الطلبات ورؤيتها من أي جهاز."}</p>${srv?`<div class="row"><button class="b" onclick="loadSrv()">🔄 تحديث</button><span class="note">${esc(srvMsg)}</span></div>`:""}`+(l.length?l.map(o=>`<div class="ctl" style="margin:8px 0"><b>${esc(o.no)}</b> · ${esc(o.name)} · ${o.total} ج.م<br><select onchange="setSt2('${o.no}',this.value)">${Object.keys(ST).map(k=>`<option value="${k}" ${o.st==k?"selected":""}>${ST[k][1]}</option>`).join("")}</select><div class="note">${esc(o.phone)} · ${new Date(o.ts).toLocaleString("ar-EG")}${o.user?" · حساب: "+esc(o.user):""}</div><details><summary class="note">معاينة رسالة التأكيد</summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:#0b0f14;padding:10px;border-radius:8px">${esc(confMsg(o))}</pre></details><div class="row"><button class="b p" onclick="copyConf('${o.no}')">📋 نسخ رسالة التأكيد</button><button class="b" onclick="waConf('${o.no}')">فتح واتساب العميل</button>${typeof ivOrdBtn==="function"?ivOrdBtn(o.no):""}</div></div>`).join(""):`<p class="note">${srvMsg?"":"لا توجد طلبات."}</p>`)+`</div>`}
 if(atab=="exp")h+=`<div class="ctl" style="margin-bottom:12px"><p><b>🌐 الخادم (Cloudflare Worker)</b></p>${fld("عنوان الخادم","api",C.api||"")}<div class="row"><button class="b" onclick="testApi()">اختبار الاتصال</button><button class="b p" onclick="pubSettings()" ${apiBase()?"":"disabled"}>نشر الإعدادات للزوار</button></div><p class="note" id="apist"></p><p class="note">«نشر الإعدادات» يرسل كل التعديلات الحالية (بدون كلمة المرور وبدون أرقام الدفع الخاصة) إلى الخادم فيراها كل الزوار فوراً، دون رفع ملفات. وللزوار الذين يفتحون ملفاً لا يحمل عنوان الخادم: ضع العنوان في السطر const API_URL في أعلى السكربت.</p></div><div class="ctl"><p><b>كيف تظهر تعديلاتك للزوار؟</b></p><p class="note">الصفحة ملف ثابت. كل تعديل هنا يُحفظ كمسودة في متصفحك أنت فقط، ولا يراه الزوار. للنشر: 1) اضغط «تنزيل settings.json» 2) ارفع الملف بجانب ملف الموقع (بنفس المجلد) على الاستضافة وبنفس الاسم settings.json. الموقع يقرأ الملف تلقائياً عند فتحه. (إن أردت تعديل مباشر دون رفع ملفات نحتاج خادماً صغيراً لاحقاً.)</p><button class="b p" onclick="dlJson()">تنزيل settings.json</button><label>استيراد ملف إعدادات</label><input type="file" accept=".json" onchange="impJson(this)"><button class="b" style="margin-top:10px" onclick="if(confirm('مسح المسودة والعودة للإعدادات المنشورة؟')){localStorage.removeItem('shopDraft');location.reload()}">مسح المسودة</button></div>`;
 adm.innerHTML=h+"</div>";window.__admDone=true}
 function setPath(p,v){const k=p.split(".");let o=C;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
@@ -967,4 +1111,1319 @@ updOrdBtn();loadCfg();
   });
   window.GFT_TS = TS;
 })();
-</script><script>if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){try{setLang();buildPicks(1);buildPicks(2);buildGal();drawD1();drawD2();drawCv()}catch(e){}})}</script></body></html>
+</script><script>if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){try{setLang();buildPicks(1);buildPicks(2);buildGal();drawD1();drawD2();drawCv()}catch(e){}})}</script><script>
+/* ================= our-goal v1.0.14 — قسم الفواتير ================= */
+var IV_KEY = "shopInv";
+var ivDB = null,
+  ivM = "list",
+  ivDraft = null;
+
+/* ---------------- storage ---------------- */
+function ivLoad() {
+  if (ivDB) return ivDB;
+  try {
+    ivDB = JSON.parse(localStorage.getItem(IV_KEY) || "null");
+  } catch (e) {
+    ivDB = null;
+  }
+  if (!ivDB || !ivDB.list) ivDB = { seq: 0, list: [] };
+  return ivDB;
+}
+function ivStore() {
+  try {
+    localStorage.setItem(IV_KEY, JSON.stringify(ivDB));
+    return 1;
+  } catch (e) {
+    alert(
+      "مساحة التخزين في المتصفح امتلأت، الفاتورة مش هتتحفظ بعد إعادة التحميل. صغّر الصور من لوحة التحكم.",
+    );
+    return 0;
+  }
+}
+
+/* ---------------- small helpers ---------------- */
+function ivEsc(t) {
+  var s = String(t == null ? "" : t);
+  if (typeof esc === "function") return esc(s);
+  return s.replace(
+    /[&<>"]/g,
+    function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m];
+    },
+  );
+}
+function ivMoney(n) {
+  n = +n || 0;
+  var neg = n < 0;
+  n = Math.abs(n);
+  var i = Math.floor(n),
+    f = Math.round((n - i) * 100);
+  var s = String(i).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  if (f) s += "." + (f < 10 ? "0" : "") + f;
+  return (neg ? "-" : "") + s;
+}
+function ivISO(d) {
+  return (
+    d.getFullYear() +
+    "-" +
+    ("0" + (d.getMonth() + 1)).slice(-2) +
+    "-" +
+    ("0" + d.getDate()).slice(-2)
+  );
+}
+function ivFmt(iso) {
+  if (!iso) return "—";
+  var p = String(iso).split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+}
+function ivVal(id) {
+  var e = document.getElementById(id);
+  return e ? e.value : "";
+}
+function ivPut(id, v) {
+  var e = document.getElementById(id);
+  if (e) e.value = v == null ? "" : v;
+}
+function ivFind(id) {
+  ivLoad();
+  for (var i = 0; i < ivDB.list.length; i++)
+    if (ivDB.list[i].id === id) return ivDB.list[i];
+  return null;
+}
+
+/* ---------------- totals ---------------- */
+function ivTot(o) {
+  var sub = 0;
+  (o.items || []).forEach(function (it) {
+    sub += (+it.q || 0) * (+it.p || 0);
+  });
+  var dv = +o.discv || 0;
+  var da = o.disct === "pct" ? (sub * dv) / 100 : dv;
+  if (da > sub) da = sub;
+  if (da < 0) da = 0;
+  var base = sub - da;
+  var ta = o.taxon ? (base * (+o.taxpct || 0)) / 100 : 0;
+  var total = base + ta;
+  var paid = +o.paid || 0;
+  var due = total - paid;
+  if (due < 0) due = 0;
+  return { sub: sub, disc: da, tax: ta, total: total, paid: paid, due: due };
+}
+function ivSt(o) {
+  var t = ivTot(o);
+  if (o.status === "paid" || t.due <= 0.005) return ["paid", "مدفوعة"];
+  if (t.paid > 0.005) return ["part", "مدفوعة جزئياً"];
+  return ["unpaid", "غير مدفوعة"];
+}
+function ivNextNo() {
+  ivLoad();
+  var y = new Date().getFullYear(),
+    n = (ivDB.seq || 0) + 1;
+  return "INV-" + y + "-" + ("000" + n).slice(-4);
+}
+
+/* ---------------- create / open ---------------- */
+function ivBlank() {
+  var d = new Date();
+  return {
+    id: "iv" + d.getTime(),
+    no: ivNextNo(),
+    order: "",
+    date: ivISO(d),
+    due: ivISO(new Date(d.getTime() + 7 * 864e5)),
+    cust: { name: "", org: "", phone: "", email: "", addr: "" },
+    items: [{ n: "", d: "", q: 1, p: 0 }],
+    disct: "amt",
+    discv: 0,
+    taxon: false,
+    taxpct: 14,
+    status: "unpaid",
+    paid: 0,
+    method: C && C.pay && C.pay.length ? C.pay[0].n : "",
+    notes: "",
+    payinfo: "",
+    terms: "",
+    ts: Date.now(),
+  };
+}
+function ivNew() {
+  ivLoad();
+  ivDraft = ivBlank();
+  ivM = "edit";
+  ivRender();
+  window.scrollTo(0, 0);
+  setTimeout(function () {
+    var e = document.getElementById("ivName");
+    if (e) e.focus();
+  }, 60);
+}
+function ivEdit(id) {
+  var o = ivFind(id);
+  if (!o) return;
+  ivDraft = JSON.parse(JSON.stringify(o));
+  ivM = "edit";
+  ivRender();
+  window.scrollTo(0, 0);
+}
+function ivView(id) {
+  var o = ivFind(id);
+  if (!o) return;
+  ivDraft = JSON.parse(JSON.stringify(o));
+  ivM = "view";
+  ivRender();
+  window.scrollTo(0, 0);
+}
+function ivBack() {
+  if (ivM === "edit") {
+    ivCollect();
+    ivSaveDraft();
+  }
+  ivDraft = null;
+  ivM = "list";
+  ivRender();
+  window.scrollTo(0, 0);
+}
+function ivPrev() {
+  ivCollect();
+  if (!ivSaveDraft()) return;
+  ivM = "view";
+  ivRender();
+  window.scrollTo(0, 0);
+}
+function ivDel(id) {
+  var o = ivFind(id);
+  if (!o) return;
+  if (!confirm("تحذف الفاتورة " + (o.no || "") + "؟ مش هينفع ترجعها.")) return;
+  ivDB.list = ivDB.list.filter(function (x) {
+    return x.id !== id;
+  });
+  ivStore();
+  ivM = "list";
+  ivDraft = null;
+  ivRender();
+}
+function ivDup(id) {
+  var o = ivFind(id);
+  if (!o) return;
+  var c = JSON.parse(JSON.stringify(o)),
+    d = new Date();
+  c.id = "iv" + d.getTime();
+  c.no = ivNextNo();
+  c.date = ivISO(d);
+  c.due = ivISO(new Date(d.getTime() + 7 * 864e5));
+  c.status = "unpaid";
+  c.paid = 0;
+  c.ts = Date.now();
+  ivDB.list.unshift(c);
+  ivStore();
+  ivEdit(c.id);
+}
+function ivDemo() {
+  ivLoad();
+  var o = ivBlank();
+  o.cust = {
+    name: "أ. محمد السيد",
+    org: "مدرسة الشهيد الإعدادية · إدارة شرق طنطا",
+    phone: "01001234567",
+    email: "",
+    addr: "",
+  };
+  var cat = typeof allItems === "function" ? allItems().slice(0, 3) : [];
+  o.items = cat.length
+    ? cat.map(function (a) {
+        return { n: a.n, d: String(a.d || "").slice(0, 90), q: 1, p: +a.p || 0 };
+      })
+    : [{ n: "بند أول", d: "", q: 1, p: 0 }];
+  o.notes = "الأسعار تشمل التركيب والتدريب على البرنامج.";
+  o.payinfo = "فودافون كاش على 0100 000 0000";
+  o.terms = "الفاتورة سارية 14 يوم من تاريخ الإصدار.";
+  ivDraft = o;
+  ivM = "edit";
+  ivRender();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------- collect + save ---------------- */
+function ivCollect() {
+  if (!ivDraft) return;
+  var o = ivDraft;
+  o.no = (ivVal("ivNo") || o.no).trim();
+  o.date = ivVal("ivDate");
+  o.due = ivVal("ivDue");
+  o.cust = {
+    name: ivVal("ivName").trim(),
+    org: ivVal("ivOrg").trim(),
+    phone: ivVal("ivPhone").trim(),
+    email: ivVal("ivEmail").trim(),
+    addr: ivVal("ivAddr").trim(),
+  };
+  o.method = ivVal("ivMethod");
+  o.status = ivVal("ivStatus");
+  o.paid = +ivVal("ivPaid") || 0;
+  o.disct = ivVal("ivDiscT");
+  o.discv = +ivVal("ivDiscV") || 0;
+  var tx = document.getElementById("ivTaxOn");
+  o.taxon = !!(tx && tx.checked);
+  o.taxpct = +ivVal("ivTaxPct") || 0;
+  o.notes = ivVal("ivNotes");
+  o.payinfo = ivVal("ivPay");
+  o.terms = ivVal("ivTerms");
+  var rows = [].slice.call(document.querySelectorAll("#ivRows tr"));
+  if (rows.length) {
+    o.items = rows.map(function (tr) {
+      var g = function (f) {
+        var e = tr.querySelector('[data-f="' + f + '"]');
+        return e ? e.value : "";
+      };
+      return {
+        n: g("n").trim(),
+        d: g("d").trim(),
+        q: +g("q") || 0,
+        p: +g("p") || 0,
+      };
+    });
+  }
+  return o;
+}
+function ivSaveDraft() {
+  if (!ivDraft) return 0;
+  var o = ivDraft,
+    l = ivDB.list,
+    i = -1,
+    k;
+  for (k = 0; k < l.length; k++)
+    if (l[k].id === o.id) {
+      i = k;
+      break;
+    }
+  var has =
+    (o.cust && o.cust.name) ||
+    (o.items || []).some(function (x) {
+      return x.n || x.p;
+    });
+  if (!has && i < 0) return 1;
+  var copy = JSON.parse(JSON.stringify(o));
+  if (i >= 0) l[i] = copy;
+  else l.unshift(copy);
+  var m = /^INV-\d{4}-(\d+)$/.exec(o.no || "");
+  if (m) ivDB.seq = Math.max(ivDB.seq || 0, +m[1]);
+  return ivStore();
+}
+
+/* ---------------- access: only after admin login ---------------- */
+function ivUnlocked() {
+  try {
+    return sessionStorage.getItem("ivUnlock") === "1";
+  } catch (e) {
+    return false;
+  }
+}
+function ivAuthed() {
+  try {
+    if (typeof authed !== "undefined" && authed) return true;
+    if (typeof tokGet === "function" && tokGet()) return true;
+    if (ivUnlocked()) return true;
+  } catch (e) {}
+  return false;
+}
+function ivSyncBtn() {
+  var b = document.getElementById("invbtn");
+  if (b) b.style.display = ivAuthed() ? "" : "none";
+}
+function ivUnlock() {
+  var v = ivVal("ivPw"),
+    pw = C && C.pw ? C.pw : "";
+  if (v && pw && v === pw) {
+    try {
+      sessionStorage.setItem("ivUnlock", "1");
+    } catch (e) {}
+    ivSyncBtn();
+    ivM = "list";
+    ivRender();
+  } else {
+    var m = document.getElementById("ivPwMsg");
+    if (m) m.textContent = "كلمة المرور غير صحيحة. تقدر تدخل من لوحة التحكم.";
+  }
+}
+function ivLockHTML() {
+  return (
+    '<div class="iv-empty" style="max-width:540px;margin:36px auto"><div class="iv-ic">' +
+    IVIC(46, "lock") +
+    "</div><h3>الفواتير خاصة بك</h3>" +
+    '<p>الفواتير فيها أسماء وأرقام عملاء ومبالغ، فهي مش ظاهرة للزوار. افتحها من لوحة التحكم.</p>' +
+    '<div class="iv-row" style="justify-content:center"><button class="b p" onclick="openAdmin()">الدخول من لوحة التحكم</button></div>' +
+    '<div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px;text-align:right">' +
+    '<label class="iv-fld">أو اكتب كلمة مرور لوحة التحكم</label>' +
+    '<div class="iv-row"><input id="ivPw" type="password" style="flex:1;min-width:160px;margin:0" placeholder="كلمة المرور">' +
+    '<button class="b" onclick="ivUnlock()">فتح</button></div>' +
+    '<p class="note" id="ivPwMsg" style="margin:8px 0 0"></p></div></div>'
+  );
+}
+
+/* ---------------- icons ---------------- */
+function IVIC(z, name) {
+  var p =
+    name === "lock"
+      ? '<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+      : '<path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/>';
+  return (
+    '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-' + Math.round(z / 5) + 'px;color:var(--gold2)">' + p + '</svg>'
+  );
+}
+/* ---------------- list ---------------- */
+function ivListHTML() {
+  var l = ivDB.list
+    .slice()
+    .sort(function (a, b) {
+      return (b.ts || 0) - (a.ts || 0);
+    });
+  var n = l.length,
+    tot = 0,
+    paid = 0,
+    due = 0;
+  l.forEach(function (o) {
+    var t = ivTot(o);
+    tot += t.total;
+    paid += Math.min(t.paid, t.total);
+    due += t.due;
+  });
+  var head =
+    '<div class="iv-bar"><div><h2>'+IVIC(24)+' الفواتير</h2><p class="iv-sub">طريقتين لنفس الشكل ونفس الـ PDF: «أنشئ فاتورة لعميل» لو العميل مطلبش من الموقع وتكتب البيانات بنفسك، أو «فاتورة من طلب» لو الطلب موجود في لوحة التحكم ← الطلبات.</p></div>' +
+    '<div class="iv-row"><button class="b p" onclick="ivNew()">+ أنشئ فاتورة لعميل</button>' +
+    '<button class="b" onclick="ivGoOrders()">فاتورة من طلب</button>' +
+    '<button class="b" onclick="ivBackup()">نسخة احتياطية</button>' +
+    '<label class="b" style="cursor:pointer">استيراد<input type="file" accept=".json,application/json" style="display:none" onchange="ivRestore(this)"></label></div></div>';
+  var stats =
+    '<div class="iv-stats">' +
+    '<div class="iv-stat"><span>عدد الفواتير</span><b>' +
+    n +
+    "</b></div>" +
+    '<div class="iv-stat"><span>إجمالي الفواتير</span><b>' +
+    ivMoney(tot) +
+    " ج.م</b></div>" +
+    '<div class="iv-stat ok"><span>المحصّل</span><b>' +
+    ivMoney(paid) +
+    " ج.م</b></div>" +
+    '<div class="iv-stat no"><span>المتبقي على العملاء</span><b>' +
+    ivMoney(due) +
+    " ج.م</b></div></div>";
+  if (!n)
+    return (
+      head +
+      stats +
+      '<div class="iv-empty"><div class="iv-ic">'+IVIC(52)+'</div><h3>اعمل فاتورة من هنا</h3><p>طريقتين، ونفس شكل الفاتورة ونفس الـ PDF:</p>' +
+      '<div class="iv-paths"><div class="iv-path"><b>١. أنشئ فاتورة لعميل</b><span>العميل طلب من بره الموقع؟ اكتب اسمه والمنتج والسعر بنفسك، وتطلع فاتورة رسمية واضحة.</span><button class="b p" onclick="ivNew()">+ أنشئ فاتورة لعميل</button></div><div class="iv-path"><b>٢. فاتورة من طلب</b><span>الطلب موجود في لوحة التحكم ← الطلبات؟ البيانات والمنتجات والأسعار بتتنسخ لوحدها، ورقم الطلب بيتسجل على الفاتورة.</span><button class="b" onclick="ivGoOrders()">افتح الطلبات</button></div></div></div>'
+    );
+  var rows = l
+    .map(function (o) {
+      var t = ivTot(o),
+        st = ivSt(o);
+      return (
+        '<tr data-s="' +
+        ivEsc((o.no + " " + (o.order || "") + " " + (o.cust.name || "") + " " + (o.cust.org || "") + " " + (o.cust.phone || "")).toLowerCase()) +
+        '">' +
+        '<td><span class="iv-no">' +
+        ivEsc(o.no) +
+        (o.order ? '<br><small class="iv-oref">طلب ' + ivEsc(o.order) + "</small>" : "") +
+        '</span><br><small style="color:var(--mu)">' +
+        ivEsc(o.method || "") +
+        "</small></td>" +
+        '<td class="iv-who"><b>' +
+        ivEsc(o.cust.name || "بدون اسم") +
+        "</b><small>" +
+        ivEsc(o.cust.org || "") +
+        "</small></td>" +
+        '<td class="iv-cell"><span class="iv-num">' +
+        ivFmt(o.date) +
+        "</span><br><small>استحقاق " +
+        ivFmt(o.due) +
+        "</small></td>" +
+        '<td class="iv-num"><b>' +
+        ivMoney(t.total) +
+        " ج.م</b>" +
+        (t.due > 0.005
+          ? '<br><small style="color:#d1534b">متبقي ' + ivMoney(t.due) + "</small>"
+          : "") +
+        "</td>" +
+        '<td><span class="iv-chip ' +
+        st[0] +
+        '">' +
+        st[1] +
+        "</span></td>" +
+        '<td><div class="iv-row" style="gap:6px;flex-wrap:nowrap">' +
+        '<button class="iv-mini" onclick="ivView(\'' +
+        o.id +
+        '\')">معاينة</button>' +
+        '<button class="iv-mini" onclick="ivEdit(\'' +
+        o.id +
+        '\')">تعديل</button>' +
+        '<button class="iv-mini" onclick="ivDup(\'' +
+        o.id +
+        '\')">نسخ</button>' +
+        '<button class="iv-mini dg" onclick="ivDel(\'' +
+        o.id +
+        '\')">حذف</button>' +
+        "</div></td></tr>"
+      );
+    })
+    .join("");
+  return (
+    head +
+    stats +
+    '<div class="iv-filters"><input id="ivQ" placeholder="ابحث برقم الفاتورة أو اسم العميل أو الموبايل" oninput="ivFilter()"><select id="ivFS" onchange="ivFilter()"><option value="">كل الحالات</option><option value="paid">مدفوعة</option><option value="part">مدفوعة جزئياً</option><option value="unpaid">غير مدفوعة</option></select></div>' +
+    '<div class="iv-scroll"><table class="iv-list"><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead><tbody id="ivListBody">' +
+    rows +
+    "</tbody></table></div>"
+  );
+}
+function ivFilter() {
+  var q = (ivVal("ivQ") || "").toLowerCase().trim(),
+    f = ivVal("ivFS");
+  var trs = [].slice.call(document.querySelectorAll("#ivListBody tr"));
+  trs.forEach(function (tr) {
+    var okQ = !q || (tr.getAttribute("data-s") || "").indexOf(q) >= 0;
+    var chip = tr.querySelector(".iv-chip"),
+      st = chip ? chip.className.replace("iv-chip ", "") : "";
+    var okS = !f || st === f;
+    tr.style.display = okQ && okS ? "" : "none";
+  });
+}
+
+/* ---------------- editor ---------------- */
+function ivRowHTML(it, i) {
+  return (
+    '<tr><td><input data-f="n" list="ivProds" value="' +
+    ivEsc(it.n || "") +
+    '" placeholder="اسم البند" oninput="ivPick(this)"></td>' +
+    '<td><input data-f="d" value="' +
+    ivEsc(it.d || "") +
+    '" placeholder="وصف مختصر (اختياري)"></td>' +
+    '<td class="iv-c"><input data-f="q" type="number" min="0" step="1" value="' +
+    (+it.q || 0) +
+    '" oninput="ivCalc()"></td>' +
+    '<td class="iv-c2"><input data-f="p" type="number" min="0" step="1" value="' +
+    (+it.p || 0) +
+    '" oninput="ivCalc()"></td>' +
+    '<td class="iv-amt">0</td>' +
+    '<td class="iv-x"><button class="iv-mini dg" onclick="ivDelRow(this)" title="حذف البند">✕</button></td></tr>'
+  );
+}
+function ivEditorHTML() {
+  var o = ivDraft,
+    t = ivTot(o);
+  var prods =
+    (typeof allItems === "function" ? allItems() : [])
+      .map(function (a) {
+        return '<option value="' + ivEsc(a.n) + '"></option>';
+      })
+      .join("") || "";
+  var pays = (C && C.pay ? C.pay : [])
+    .filter(function (p) {
+      return p.on;
+    })
+    .map(function (p) {
+      return (
+        '<option value="' +
+        ivEsc(p.n) +
+        '"' +
+        (p.n === o.method ? " selected" : "") +
+        ">" +
+        ivEsc(p.n) +
+        "</option>"
+      );
+    })
+    .join("");
+  var ords = [];
+  try {
+    ords = typeof getOrders === "function" ? getOrders() : [];
+  } catch (e) {
+    ords = [];
+  }
+  var ordSel = ords.length
+    ? '<label class="iv-fld" style="margin-top:8px">استيراد بنود من طلب سابق</label><select id="ivOrd" onchange="ivImportOrder(this)"><option value="">— اختر طلب —</option>' +
+      ords
+        .slice(0, 40)
+        .map(function (x) {
+          return (
+            '<option value="' +
+            ivEsc(x.no) +
+            '">' +
+            ivEsc(x.no + " · " + (x.name || "") + " · " + (x.total || 0) + " ج.م") +
+            "</option>"
+          );
+        })
+        .join("") +
+      "</select>"
+    : "";
+  return (
+    '<div class="iv-bar"><div><h2>' +
+    (o.order
+      ? 'فاتورة من طلب <span dir="ltr">' + ivEsc(o.order) + "</span>"
+      : "أنشئ فاتورة لعميل") +
+    (o.order ? '<span class="iv-badge">من طلب</span>' : '<span class="iv-badge man">يدوية</span>') +
+    '</h2><p class="iv-sub">' +
+    (o.order
+      ? "البيانات والمنتجات اتنسخت من الطلب. عدّل اللي تحبه، وبعدين «حفظ ومعاينة»."
+      : "اكتب اسم العميل والمنتج والسعر، وبعدين «حفظ ومعاينة» عشان تشوف الفاتورة وتطبعها PDF.") +
+    "</p></div>" +
+    '<div class="iv-row"><button class="b" onclick="ivBack()">رجوع</button><button class="b p" onclick="ivPrev()">حفظ ومعاينة</button></div></div>' +
+    /* invoice meta */
+    '<div class="iv-card"><h3>بيانات الفاتورة</h3><div class="iv-grid">' +
+    '<div><label>رقم الفاتورة</label><input id="ivNo" value="' +
+    ivEsc(o.no) +
+    '" dir="ltr"></div>' +
+    (o.order
+      ? '<div><label>مرجع الطلب (مقفول)</label><input value="' + ivEsc(o.order) + '" dir="ltr" readonly style="background:#f3f5f8"></div>'
+      : "") +
+    '<div><label>تاريخ الإصدار</label><input id="ivDate" type="date" value="' +
+    ivEsc(o.date) +
+    '"></div>' +
+    '<div><label>تاريخ الاستحقاق</label><input id="ivDue" type="date" value="' +
+    ivEsc(o.due) +
+    '"></div>' +
+    '<div><label>الحالة</label><select id="ivStatus"><option value="unpaid"' +
+    (o.status !== "paid" ? " selected" : "") +
+    '>غير مدفوعة</option><option value="paid"' +
+    (o.status === "paid" ? " selected" : "") +
+    ">مدفوعة</option></select></div>" +
+    '<div><label>طريقة الدفع</label><select id="ivMethod">' +
+    (pays || '<option value="">—</option>') +
+    "</select></div>" +
+    '<div><label>المدفوع (ج.م)</label><input id="ivPaid" type="number" min="0" step="1" value="' +
+    (+o.paid || 0) +
+    '" oninput="ivCalc()"></div>' +
+    "</div></div>" +
+    /* customer */
+    '<div class="iv-card"><h3>بيانات العميل</h3><div class="iv-grid">' +
+    '<div><label>الاسم</label><input id="ivName" value="' +
+    ivEsc(o.cust.name) +
+    '" placeholder="اسم العميل"></div>' +
+    '<div><label>المدرسة / الجهة</label><input id="ivOrg" value="' +
+    ivEsc(o.cust.org) +
+    '" placeholder="مدرسة / إدارة / شركة"></div>' +
+    '<div><label>الموبايل</label><input id="ivPhone" value="' +
+    ivEsc(o.cust.phone) +
+    '" dir="ltr" placeholder="01xxxxxxxxx"></div>' +
+    '<div><label>الإيميل (اختياري)</label><input id="ivEmail" value="' +
+    ivEsc(o.cust.email) +
+    '" dir="ltr"></div>' +
+    '<div class="iv-wide"><label>العنوان (اختياري)</label><input id="ivAddr" value="' +
+    ivEsc(o.cust.addr) +
+    '"></div></div>' +
+    ordSel +
+    "</div>" +
+    /* items */
+    '<div class="iv-card"><h3>المنتجات والبنود</h3>' +
+    '<div class="iv-tbl-x"><table class="iv-tbl-edit"><colgroup><col style="width:26%"><col><col style="width:70px"><col style="width:100px"><col style="width:90px"><col style="width:34px"></colgroup><thead><tr><th>البند</th><th>الوصف</th><th class="iv-c">الكمية</th><th class="iv-c2">سعر الوحدة</th><th>الإجمالي</th><th class="iv-x"></th></tr></thead><tbody id="ivRows">' +
+    (o.items || [])
+      .map(function (it, i) {
+        return ivRowHTML(it, i);
+      })
+      .join("") +
+    "</tbody></table></div>" +
+    '<datalist id="ivProds">' +
+    prods +
+    "</datalist>" +
+    '<div class="iv-row" style="margin-top:10px"><button class="iv-mini" onclick="ivAddRow()">+ إضافة بند</button></div>' +
+    '<div class="iv-sums"><table>' +
+    '<tr><td>المجموع الفرعي</td><td id="ivSub">0 ج.م</td></tr>' +
+    '<tr><td>الخصم</td><td id="ivDiscShow">0 ج.م</td></tr>' +
+    '<tr><td>الضريبة</td><td id="ivTaxShow">0 ج.م</td></tr>' +
+    '<tr class="grand"><td>الإجمالي</td><td id="ivTotShow">0 ج.م</td></tr>' +
+    '<tr><td>المتبقي</td><td id="ivDueShow">0 ج.م</td></tr>' +
+    "</table></div></div>" +
+    /* money options */
+    '<div class="iv-card"><h3>الخصم والضريبة</h3><div class="iv-grid">' +
+    '<div><label>نوع الخصم</label><select id="ivDiscT" onchange="ivCalc()"><option value="amt"' +
+    (o.disct !== "pct" ? " selected" : "") +
+    '>مبلغ ثابت</option><option value="pct"' +
+    (o.disct === "pct" ? " selected" : "") +
+    '>نسبة %</option></select></div>' +
+    '<div><label>قيمة الخصم</label><input id="ivDiscV" type="number" min="0" step="1" value="' +
+    (+o.discv || 0) +
+    '" oninput="ivCalc()"></div>' +
+    '<div><label>نسبة الضريبة %</label><input id="ivTaxPct" type="number" min="0" step="1" value="' +
+    (+o.taxpct || 0) +
+    '" oninput="ivCalc()"></div>' +
+    '<div><label>الضريبة</label><label style="display:flex;gap:8px;align-items:center;color:var(--tx);font-size:13px;margin-top:10px"><input id="ivTaxOn" type="checkbox" style="width:auto;margin:0" onchange="ivCalc()"' +
+    (o.taxon ? " checked" : "") +
+    "> إضافة ضريبة على الفاتورة</label></div></div></div>" +
+    /* footer text */
+    '<div class="iv-card"><h3>نصوص الفاتورة</h3><div class="iv-grid">' +
+    '<div class="iv-wide"><label>ملاحظات تظهر للعميل</label><textarea id="ivNotes" rows="2" style="width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font:inherit">' +
+    ivEsc(o.notes) +
+    "</textarea></div>" +
+    '<div class="iv-wide"><label>بيانات الدفع (رقم المحفظة / إنستا باي … تظهر في الفاتورة)</label><textarea id="ivPay" rows="2" style="width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px;font:inherit">' +
+    ivEsc(o.payinfo) +
+    "</textarea></div>" +
+    '<div class="iv-wide"><label>شروط (اختياري)</label><input id="ivTerms" value="' +
+    ivEsc(o.terms) +
+    '"></div></div></div>' +
+    '<div class="iv-row" style="justify-content:flex-end;margin-top:4px"><button class="b" onclick="ivBack()">رجوع</button><button class="b p" onclick="ivPrev()">حفظ ومعاينة</button></div>'
+  );
+}
+function ivAddRow(it) {
+  var tb = document.getElementById("ivRows");
+  if (!tb) return;
+  tb.insertAdjacentHTML(
+    "beforeend",
+    ivRowHTML(it || { n: "", d: "", q: 1, p: 0 }, tb.children.length),
+  );
+  ivCalc();
+}
+function ivDelRow(b) {
+  var tr = b.parentNode.parentNode;
+  if (!tr) return;
+  tr.parentNode.removeChild(tr);
+  if (!document.querySelectorAll("#ivRows tr").length) ivAddRow();
+  ivCalc();
+}
+function ivPick(inp) {
+  var v = (inp.value || "").trim();
+  if (!v) return;
+  var list = typeof allItems === "function" ? allItems() : [],
+    a = null;
+  for (var i = 0; i < list.length; i++)
+    if (list[i].n === v) {
+      a = list[i];
+      break;
+    }
+  if (!a) return;
+  var tr = inp.parentNode.parentNode;
+  var p = tr.querySelector('[data-f="p"]');
+  if (p && !(+p.value)) p.value = a.p;
+  var d = tr.querySelector('[data-f="d"]');
+  if (d && !d.value.trim()) d.value = String(a.d || "").slice(0, 90);
+  ivCalc();
+}
+function ivImportOrder(sel) {
+  var no = sel.value;
+  if (!no) return;
+  var o = ivOrdOf(no);
+  if (!o) return;
+  if (!ivVal("ivName")) ivPut("ivName", o.name || "");
+  if (!ivVal("ivPhone")) ivPut("ivPhone", o.phone || "");
+  if (!ivVal("ivOrg")) ivPut("ivOrg", o.school || "");
+  if (o.pay) ivPut("ivMethod", o.pay);
+  var tb = document.getElementById("ivRows");
+  if (tb)
+    tb.innerHTML = (o.items || [])
+      .map(function (it, k) {
+        return ivRowHTML({ n: it.n, d: "", q: it.q, p: it.p }, k);
+      })
+      .join("");
+  sel.value = "";
+  ivCalc();
+}
+function ivCalc() {
+  var rows = [].slice.call(document.querySelectorAll("#ivRows tr")),
+    sub = 0;
+  rows.forEach(function (tr) {
+    var q = +((tr.querySelector('[data-f="q"]') || {}).value || 0),
+      p = +((tr.querySelector('[data-f="p"]') || {}).value || 0);
+    var a = q * p;
+    sub += a;
+    var c = tr.querySelector(".iv-amt");
+    if (c) c.textContent = ivMoney(a);
+  });
+  var dv = +ivVal("ivDiscV") || 0,
+    dt = ivVal("ivDiscT");
+  var da = dt === "pct" ? (sub * dv) / 100 : dv;
+  if (da > sub) da = sub;
+  if (da < 0) da = 0;
+  var tx = document.getElementById("ivTaxOn"),
+    tp = +ivVal("ivTaxPct") || 0;
+  var ta = tx && tx.checked ? ((sub - da) * tp) / 100 : 0;
+  var tot = sub - da + ta,
+    paid = +ivVal("ivPaid") || 0;
+  var set = function (id, v) {
+    var e = document.getElementById(id);
+    if (e) e.textContent = v;
+  };
+  set("ivSub", ivMoney(sub) + " ج.م");
+  set("ivDiscShow", (da > 0 ? "-" : "") + ivMoney(da) + " ج.م");
+  set("ivTaxShow", ivMoney(ta) + " ج.م");
+  set("ivTotShow", ivMoney(tot) + " ج.م");
+  set("ivDueShow", ivMoney(Math.max(0, tot - paid)) + " ج.م");
+}
+
+/* ---------------- order-first entry ---------------- */
+function ivOrdOf(no) {
+  var o = null;
+  try {
+    if (typeof findOrd === "function") o = findOrd(no);
+  } catch (e) {}
+  if (!o) {
+    try {
+      (typeof getOrders === "function" ? getOrders() : []).forEach(function (x) {
+        if (x.no === no) o = x;
+      });
+    } catch (e) {}
+  }
+  return o;
+}
+function ivInvOfOrder(no) {
+  ivLoad();
+  var hit = null;
+  ivDB.list.forEach(function (x) {
+    if (x.order === no) hit = x;
+  });
+  return hit;
+}
+function ivGo(id, mode) {
+  ivLoad();
+  var o = ivFind(id);
+  if (!o) return;
+  try {
+    if (typeof closeAdmin === "function") closeAdmin();
+  } catch (e) {}
+  ivDraft = JSON.parse(JSON.stringify(o));
+  ivM = mode || "edit";
+  if (location.hash.replace(/^#\/?/, "").split("?")[0] !== "invoices")
+    location.hash = "#/invoices";
+  ivRender();
+  window.scrollTo(0, 0);
+  setTimeout(function () {
+    if (location.hash.replace(/^#\/?/, "").split("?")[0] === "invoices") ivRender();
+  }, 80);
+}
+function ivGoOrders() {
+  try {
+    if (typeof atab !== "undefined") atab = "ord";
+  } catch (e) {}
+  try {
+    if (typeof openAdmin === "function") openAdmin();
+  } catch (e) {}
+  setTimeout(function () {
+    try {
+      if (typeof gotoTab === "function") gotoTab("ord");
+    } catch (e) {}
+  }, 90);
+}
+function ivNewFromOrder(no) {
+  if (!no) return;
+  var ex = ivInvOfOrder(no);
+  if (ex) {
+    alert(
+      "الطلب " + no + " له فاتورة بالفعل: " + (ex.no || "") + "\nهيتم فتح الفاتورة الموجودة بدل ما تتعمل واحدة جديدة.",
+    );
+    return ivGo(ex.id, "view");
+  }
+  var ord = ivOrdOf(no);
+  if (!ord) {
+    alert("مش لاقي الطلب " + no + ". حدّث الطلبات من لوحة التحكم وجرّب تاني.");
+    return;
+  }
+  var o = ivBlank();
+  o.order = ord.no;
+  o.cust = {
+    name: ord.name || "",
+    org: ord.school || "",
+    phone: ord.phone || "",
+    email: ord.email || "",
+    addr: ord.addr || "",
+  };
+  o.items = (ord.items || []).map(function (i) {
+    return { n: i.n || "", d: "", q: +i.q || 0, p: +i.p || 0 };
+  });
+  if (!o.items.length) o.items = [{ n: "", d: "", q: 1, p: 0 }];
+  if (ord.pay) o.method = ord.pay;
+  o.notes =
+    "فاتورة عن الطلب " +
+    ord.no +
+    (ord.ts ? " بتاريخ " + new Date(ord.ts).toLocaleDateString("ar-EG") : "") +
+    ".";
+  o.ts = Date.now();
+  ivDB.list.unshift(o);
+  var m = /^INV-\d{4}-(\d+)$/.exec(o.no || "");
+  if (m) ivDB.seq = Math.max(ivDB.seq || 0, +m[1]);
+  ivStore();
+  ivGo(o.id, "edit");
+}
+function ivOrdBtn(no) {
+  var ex = ivInvOfOrder(no);
+  return ex
+    ? '<button class="b" onclick="ivNewFromOrder(\'' +
+        no +
+        '\')">🧾 فاتورة موجودة · ' +
+        ivEsc(ex.no || "") +
+        "</button>"
+    : '<button class="b" onclick="ivNewFromOrder(\'' + no + '\')">🧾 اعمل فاتورة</button>';
+}
+
+/* ---------------- logo: crop, pad, flatten to pure white ---------------- */
+var IV_LOGO = {},
+  IV_LOGO_WAIT = {},
+  IV_LOGO_IMG = {};
+function ivLogo(src) {
+  if (!src) return "";
+  if (IV_LOGO[src]) return IV_LOGO[src];
+  if (!IV_LOGO_WAIT[src]) {
+    IV_LOGO_WAIT[src] = 1;
+    var im = new Image();
+    im.onload = function () {
+      var out = src;
+      try {
+        var w = im.naturalWidth,
+          h = im.naturalHeight,
+          cv = document.createElement("canvas"),
+          cx,
+          x,
+          y,
+          i;
+        cv.width = w;
+        cv.height = h;
+        cx = cv.getContext("2d");
+        cx.drawImage(im, 0, 0);
+        var d = cx.getImageData(0, 0, w, h).data,
+          minx = w,
+          miny = h,
+          maxx = 0,
+          maxy = 0,
+          found = false;
+        for (y = 0; y < h; y++)
+          for (x = 0; x < w; x++) {
+            i = (y * w + x) * 4;
+            if (d[i + 3] > 12 && (d[i] < 240 || d[i + 1] < 240 || d[i + 2] < 240)) {
+              found = true;
+              if (x < minx) minx = x;
+              if (x > maxx) maxx = x;
+              if (y < miny) miny = y;
+              if (y > maxy) maxy = y;
+            }
+          }
+        if (!found) {
+          minx = 0;
+          miny = 0;
+          maxx = w - 1;
+          maxy = h - 1;
+        }
+        var cw = maxx - minx + 1,
+          ch = maxy - miny + 1,
+          pad = Math.max(2, Math.round(Math.min(cw, ch) * 0.1)),
+          ow = cw + pad * 2,
+          oh = ch + pad * 2,
+          c2 = document.createElement("canvas"),
+          x2,
+          d2,
+          q,
+          j;
+        c2.width = ow;
+        c2.height = oh;
+        x2 = c2.getContext("2d");
+        x2.fillStyle = "#ffffff";
+        x2.fillRect(0, 0, ow, oh);
+        x2.drawImage(cv, minx, miny, cw, ch, pad, pad, cw, ch);
+        d2 = x2.getImageData(0, 0, ow, oh);
+        q = d2.data;
+        for (j = 0; j < q.length; j += 4) {
+          if (q[j] >= 235 && q[j + 1] >= 235 && q[j + 2] >= 235) {
+            q[j] = 255;
+            q[j + 1] = 255;
+            q[j + 2] = 255;
+          }
+          q[j + 3] = 255;
+        }
+        x2.putImageData(d2, 0, 0);
+        out = c2.toDataURL("image/png");
+      } catch (e) {
+        out = src;
+      }
+      IV_LOGO[src] = out;
+      try {
+        if (ivM === "view" && ivDraft) ivRender();
+      } catch (e) {}
+    };
+    im.onerror = function () {
+      IV_LOGO[src] = src;
+    };
+    IV_LOGO_IMG[src] = im;
+    im.src = src;
+  }
+  return src;
+}
+
+/* ---------------- the sheet ---------------- */
+
+function ivSheet(o) {
+  var t = ivTot(o),
+    st = ivSt(o);
+  var logo = ivLogo(C && C.logo ? C.logo : typeof LOGO_LIGHT === "string" ? LOGO_LIGHT : "");
+  var store = (C && C.store) || "Our Goal";
+  var wa = C && C.wa ? "+" + C.wa : "";
+  var rows = (o.items || [])
+    .map(function (it, i) {
+      var a = (+it.q || 0) * (+it.p || 0);
+      return (
+        '<tr><td class="ivnum">' +
+        (i + 1) +
+        '</td><td class="ivitem"><b>' +
+        ivEsc(it.n || "—") +
+        "</b>" +
+        (it.d ? '<div class="ivdesc">' + ivEsc(it.d) + "</div>" : "") +
+        '</td><td class="ivqty">' +
+        (+it.q || 0) +
+        '</td><td class="ivprice">' +
+        ivMoney(it.p) +
+        '</td><td class="ivamt">' +
+        ivMoney(a) +
+        "</td></tr>"
+      );
+    })
+    .join("");
+  var sums =
+    '<div><span>المجموع الفرعي</span><span>' +
+    ivMoney(t.sub) +
+    " ج.م</span></div>";
+  if (t.disc > 0)
+    sums +=
+      '<div><span>الخصم' +
+      (o.disct === "pct" ? " (" + (+o.discv || 0) + "%)" : "") +
+      "</span><span>-" +
+      ivMoney(t.disc) +
+      " ج.م</span></div>";
+  if (o.taxon)
+    sums +=
+      '<div><span>الضريبة (' +
+      (+o.taxpct || 0) +
+      "%)</span><span>" +
+      ivMoney(t.tax) +
+      " ج.م</span></div>";
+  sums +=
+    '<div class="ivtot"><span>الإجمالي المستحق</span><span>' +
+    ivMoney(t.total) +
+    " ج.م</span></div>";
+  if (t.paid > 0) {
+    sums +=
+      '<div><span>المدفوع</span><span>' +
+      ivMoney(t.paid) +
+      " ج.م</span></div>" +
+      '<div class="ivbal"><span>المتبقي</span><span>' +
+      ivMoney(t.due) +
+      " ج.م</span></div>";
+  }
+  var payBlock = o.payinfo
+    ? '<div class="inv-pay"><b>بيانات الدفع</b>' + ivEsc(o.payinfo) + "</div>"
+    : "";
+  var notes = o.notes
+    ? "<b>ملاحظات</b><p>" + ivEsc(o.notes) + "</p>"
+    : "";
+  var terms = o.terms
+    ? "<b>الشروط</b><p>" + ivEsc(o.terms) + "</p>"
+    : "";
+  var fromLines =
+    '<div class="ivmu">تطبيقات للمدارس والمعلمين</div>' +
+    (wa ? "<div>واتساب: " + ivEsc(wa) + "</div>" : "") +
+    (C && C.company && C.company !== store
+      ? "<div>تطوير: " + ivEsc(C.company) + "</div>"
+      : "");
+  return (
+    '<div class="inv-sheet' +
+    (st[0] === "paid" ? " paid" : "") +
+    '"><div class="inv-band"></div>' +
+    '<div class="inv-top"><div class="inv-brand">' +
+    (logo ? '<img src="' + logo + '" alt="">' : "") +
+    "<div><b>" +
+    ivEsc(store) +
+    "</b><small>تطبيقات للمدارس والمعلمين</small></div></div>" +
+    '<div class="inv-tag"><div class="iven">INVOICE</div><h1>فاتورة</h1>' +
+    '<div class="inv-meta"><span>رقم الفاتورة</span><b>' +
+    ivEsc(o.no) +
+    "</b></div>" +
+    '<div class="inv-meta"><span>تاريخ الإصدار</span><b>' +
+    ivFmt(o.date) +
+    "</b></div>" +
+    '<div class="inv-meta"><span>تاريخ الاستحقاق</span><b>' +
+    ivFmt(o.due) +
+    "</b></div>" +
+    (o.order
+      ? '<div class="inv-meta"><span>مرجع الطلب</span><b dir="ltr">' + ivEsc(o.order) + "</b></div>"
+      : "") +
+    '<div class="inv-meta"><span>الحالة</span><b style="color:' +
+    (st[0] === "paid" ? "#127a4b" : st[0] === "part" ? "#b8892a" : "#b3261e") +
+    '">' +
+    st[1] +
+    "</b></div></div></div>" +
+    '<div class="inv-parties"><div class="inv-party"><div class="ivlbl">فاتورة إلى · Bill to</div><b>' +
+    ivEsc(o.cust.name || "—") +
+    "</b>" +
+    (o.cust.org ? "<div>" + ivEsc(o.cust.org) + "</div>" : "") +
+    (o.cust.phone ? "<div>" + ivEsc(o.cust.phone) + "</div>" : "") +
+    (o.cust.email ? "<div>" + ivEsc(o.cust.email) + "</div>" : "") +
+    (o.cust.addr ? "<div>" + ivEsc(o.cust.addr) + "</div>" : "") +
+    '</div><div class="inv-party"><div class="ivlbl">من · From</div><b>' +
+    ivEsc(store) +
+    "</b>" +
+    fromLines +
+    "</div></div>" +
+    '<table class="inv-tbl"><thead><tr><th class="ivnum">#</th><th>البند</th><th class="ivqty">الكمية</th><th class="ivprice">سعر الوحدة</th><th class="ivamt">الإجمالي</th></tr></thead><tbody>' +
+    rows +
+    "</tbody></table>" +
+    '<div class="inv-foot"><div class="inv-notes">' +
+    notes +
+    terms +
+    payBlock +
+    '</div><div class="inv-sum">' +
+    sums +
+    "</div></div>" +
+    '<div class="inv-pfoot"><span>شكراً لتعاملكم مع <b>' +
+    ivEsc(store) +
+    "</b> · للاستفسار: " +
+    ivEsc(wa || "واتساب") +
+    "</span><span>" +
+    ivEsc(o.no) +
+    (o.order ? " · طلب " + ivEsc(o.order) : "") +
+    "</span></div></div>"
+  );
+}
+
+/* ---------------- preview view ---------------- */
+function ivViewHTML() {
+  var o = ivDraft;
+  return (
+    '<div class="iv-bar"><div><h2>معاينة الفاتورة' + (o.order ? '<span class="iv-badge">من طلب ' + ivEsc(o.order) + "</span>" : '<span class="iv-badge man">يدوية</span>') + '</h2><p class="iv-sub">كده هتطلع في الـ PDF بالظبط. اضغط «طباعة / حفظ PDF» واختار Save as PDF من نافذة الطباعة.</p></div>' +
+    '<div class="iv-row"><button class="b" onclick="ivBack()">رجوع للفواتير</button>' +
+    '<button class="b" onclick="ivEdit(\'' +
+    o.id +
+    '\')">تعديل</button>' +
+    '<button class="b" onclick="ivWa()">واتساب</button>' +
+    '<button class="b" onclick="ivMail()">إيميل</button>' +
+    '<button class="b" onclick="ivCopy()">نسخ النص</button>' +
+    '<button class="b p" onclick="ivPrint()">🖨️ طباعة / حفظ PDF</button></div></div>' +
+    '<div class="iv-stage"><div class="iv-paper">' +
+    ivSheet(o) +
+    "</div></div>"
+  );
+}
+
+/* ---------------- print ---------------- */
+function ivPrint() {
+  var sheet = document.querySelector("#invBody .inv-sheet");
+  if (!sheet) return;
+  var o = ivDraft || {};
+  var box = document.getElementById("invPrint");
+  box.innerHTML = sheet.outerHTML;
+  var old = document.title;
+  document.title =
+    "فاتورة " +
+    (o.no || "") +
+    (o.cust && o.cust.name ? " - " + o.cust.name : "");
+  var done = function () {
+    document.title = old;
+    window.removeEventListener("afterprint", done);
+  };
+  window.addEventListener("afterprint", done);
+  setTimeout(function () {
+    window.print();
+    setTimeout(done, 1500);
+  }, 80);
+}
+
+/* ---------------- send ---------------- */
+function ivMsg(o) {
+  var t = ivTot(o),
+    st = ivSt(o);
+  var lines = (o.items || []).map(function (it) {
+    return (
+      "• " +
+      (it.n || "بند") +
+      " × " +
+      (+it.q || 0) +
+      " = " +
+      ivMoney((+it.q || 0) * (+it.p || 0)) +
+      " ج.م"
+    );
+  });
+  return (
+    "فاتورة " +
+    o.no +
+    "\n" +
+    ((C && C.store) || "Our Goal") +
+    "\n" +
+    "العميل: " +
+    (o.cust.name || "-") +
+    "\n" +
+    "التاريخ: " +
+    ivFmt(o.date) +
+    (o.order ? "\nمرجع الطلب: " + o.order : "") +
+    "\n\n" +
+    lines.join("\n") +
+    "\n\n" +
+    "الإجمالي: " +
+    ivMoney(t.total) +
+    " ج.م" +
+    (t.paid > 0
+      ? "\nالمدفوع: " + ivMoney(t.paid) + " ج.م\nالمتبقي: " + ivMoney(t.due) + " ج.م"
+      : "") +
+    "\nالحالة: " +
+    st[1] +
+    (o.payinfo ? "\n" + o.payinfo : "") +
+    "\n\n(ملف الفاتورة PDF مرفق)"
+  );
+}
+function ivWa() {
+  var o = ivDraft;
+  if (!o) return;
+  var ph = (o.cust.phone || "").replace(/\D/g, "");
+  var to = ph
+    ? typeof normPh === "function"
+      ? normPh(ph)
+      : ph
+    : "";
+  var url =
+    "https://wa.me/" + (to || "") + "?text=" + encodeURIComponent(ivMsg(o));
+  window.open(url, "_blank");
+}
+function ivMail() {
+  var o = ivDraft;
+  if (!o) return;
+  var sub = "فاتورة " + o.no + " - " + ((C && C.store) || "Our Goal");
+  window.location.href =
+    "mailto:" +
+    encodeURIComponent(o.cust.email || "") +
+    "?subject=" +
+    encodeURIComponent(sub) +
+    "&body=" +
+    encodeURIComponent(ivMsg(o));
+}
+function ivCopy() {
+  var o = ivDraft;
+  if (!o) return;
+  var t = ivMsg(o);
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(t).then(
+      function () {
+        alert("تم نسخ نص الفاتورة");
+      },
+      function () {
+        prompt("انسخ النص:", t);
+      },
+    );
+  else prompt("انسخ النص:", t);
+}
+
+/* ---------------- backup ---------------- */
+function ivBackup() {
+  ivLoad();
+  var a = document.createElement("a");
+  a.download = "our-goal-invoices-" + ivISO(new Date()) + ".json";
+  a.href =
+    "data:application/json;charset=utf-8," +
+    encodeURIComponent(JSON.stringify(ivDB, null, 1));
+  a.click();
+}
+function ivRestore(inp) {
+  var f = inp.files && inp.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var j = JSON.parse(r.result);
+      var l = Array.isArray(j) ? j : j.list;
+      if (!Array.isArray(l)) throw 0;
+      if (
+        !confirm(
+          "استيراد " +
+            l.length +
+            " فاتورة من الملف؟ الفواتير اللي عندك هتتضاف عليها (مش هتتمسح).",
+        )
+      )
+        return;
+      ivLoad();
+      var have = {};
+      ivDB.list.forEach(function (x) {
+        have[x.id] = 1;
+      });
+      var added = 0;
+      l.forEach(function (x) {
+        if (!x || !x.id || have[x.id]) return;
+        ivDB.list.push(x);
+        added++;
+      });
+      if (j && +j.seq > (ivDB.seq || 0)) ivDB.seq = +j.seq;
+      ivStore();
+      ivM = "list";
+      ivRender();
+      alert("تم استيراد " + added + " فاتورة");
+    } catch (e) {
+      alert("الملف مش نسخة احتياطية صحيحة للفواتير.");
+    }
+    inp.value = "";
+  };
+  r.readAsText(f);
+}
+
+/* ---------------- router ---------------- */
+function ivRender() {
+  var box = document.getElementById("invBody");
+  if (!box) return;
+  if (!ivAuthed()) {
+    box.innerHTML = ivLockHTML();
+    var p = document.getElementById("ivPw");
+    if (p)
+      p.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") ivUnlock();
+      });
+    return;
+  }
+  ivLoad();
+  if (ivM === "edit" && ivDraft) {
+    box.innerHTML = ivEditorHTML();
+    ivCalc();
+  } else if (ivM === "view" && ivDraft) {
+    box.innerHTML = ivViewHTML();
+  } else {
+    ivM = "list";
+    box.innerHTML = ivListHTML();
+  }
+}
+function ivRoute() {
+  ivSyncBtn();
+  if (location.hash.replace(/^#\/?/, "").split("?")[0] !== "invoices") return;
+  if (!ivDraft) ivM = "list";
+  ivRender();
+}
+/* ---------------- admin shortcut ---------------- */
+(function ivAdminTab() {
+  try {
+    var old = window.drawAdmin;
+    if (typeof old !== "function") return;
+    window.drawAdmin = function () {
+      var r = old.apply(this, arguments);
+      try {
+        var tabs = document.querySelector("#adm .tabs");
+        if (tabs && !tabs.querySelector("#ivTabBtn")) {
+          var b = document.createElement("button");
+          b.className = "b";
+          b.id = "ivTabBtn";
+          b.type = "button";
+          b.textContent = "الفواتير";
+          b.onclick = function () {
+            location.hash = "#/invoices";
+          };
+          tabs.appendChild(b);
+        }
+        ivSyncBtn();
+      } catch (e) {}
+      return r;
+    };
+  } catch (e) {}
+})();
+
+(function ivBoot() {
+  try {
+    if (typeof ROUTES !== "undefined" && ROUTES.indexOf("invoices") < 0)
+      ROUTES.push("invoices");
+  } catch (e) {}
+  window.addEventListener("hashchange", ivRoute);
+  try {
+    ivLogo(C && C.logo ? C.logo : typeof LOGO_LIGHT === "string" ? LOGO_LIGHT : "");
+  } catch (e) {}
+  ivSyncBtn();
+  setTimeout(ivSyncBtn, 200);
+  setTimeout(ivSyncBtn, 1200);
+  if (location.hash.indexOf("invoices") > 0) setTimeout(ivRoute, 120);
+})();
+
+</script>
+</body></html>
