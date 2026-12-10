@@ -136,7 +136,7 @@ h2{font-size:26px;margin:0 0 6px}h2:after{background:var(--gold)}.bt{margin:34px
  text-overflow:ellipsis;max-width:180px}
 @media(max-width:560px){.gftnow{display:none}}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet"><style>
-/* ================= our-goal v1.0.17 — invoices (الفواتير) ================= */
+/* ================= our-goal v1.0.18 — invoices (الفواتير) ================= */
 #invoices .iv-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:2px 0 18px}
 #invoices .iv-bar h2{margin:0;font-size:26px}
 #invoices .iv-bar .iv-sub{color:var(--mu);font-size:13px;margin:4px 0 0}
@@ -289,7 +289,7 @@ h2{font-size:26px;margin:0 0 6px}h2:after{background:var(--gold)}.bt{margin:34px
 <div id="topbar"><span>اطلب الآن وتصلك التفاصيل على واتساب</span><span class="tb2">دفع بفوري · المحافظ الإلكترونية · إنستا باي</span></div>
 <header><button class="hb" id="menubtn" title="القائمة" aria-label="القائمة" onclick="toggleMenu()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><i id="mdot" style="display:none;color:#e05a3a;font-style:normal">●</i></button><a class="logo" id="brand" href="#/"></a>
 <form id="sf" onsubmit="return goSearch()"><input id="sq" placeholder="ابحث عن تطبيق أو باقة" autocomplete="off"><button type="submit" aria-label="بحث"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button></form>
-<div class="hact"><button class="hb" id="invbtn" title="الفواتير" onclick="location.hash='#/invoices'"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg><span>الفواتير</span></button><button class="hb" id="admbtn" title="لوحة التحكم" onclick="openAdmin()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>لوحة التحكم</span></button><button class="hb" id="accbtn" title="حسابي" onclick="openAcc()"></button><button class="hb" id="trkbtn" title="تتبع طلبك" onclick="openTrack()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg><span>تتبع طلبك</span></button><button class="hb" id="ordbtn" title="طلباتي" style="display:none" onclick="openOrders()"></button><button class="hb cartb" title="السلة" onclick="openCart()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.5h10.6L21 7H6"/></svg><span class="ctxt">السلة</span><b id="cc">0</b></button></div><div id="mnu"></div></header>
+<div class="hact"><button class="hb" id="invbtn" title="الفواتير" style="display:none" onclick="location.hash='#/invoices'"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-3-2-3 2-3-2-3 2V4a1 1 0 0 1 1-1z"/><path d="M9 8h6M9 12h6"/></svg><span>الفواتير</span></button><button class="hb" id="admbtn" title="لوحة التحكم" onclick="openAdmin()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>لوحة التحكم</span></button><button class="hb" id="accbtn" title="حسابي" onclick="openAcc()"></button><button class="hb" id="trkbtn" title="تتبع طلبك" onclick="openTrack()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg><span>تتبع طلبك</span></button><button class="hb" id="ordbtn" title="طلباتي" style="display:none" onclick="openOrders()"></button><button class="hb cartb" title="السلة" onclick="openCart()"><svg class="si" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.5h10.6L21 7H6"/></svg><span class="ctxt">السلة</span><b id="cc">0</b></button></div><div id="mnu"></div></header>
 <nav id="cats"><a href="#/school" data-r="school" id="nav_school"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg><span>المدرسة</span></a><a href="#/teacher" data-r="teacher" id="nav_teacher"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M8 20l4-5 4 5"/></svg><span>المعلم</span></a><a href="#/bundles" data-r="bundles" id="nav_bundles"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-4 0M12 8c2-4 6-3 4 0"/></svg><span>الباقات</span></a><a href="#/gift" data-r="gift" id="nav_gift"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>هدية لكم</span></a><a href="#/ai" data-r="ai" id="nav_ai"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg><span>الذكاء الاصطناعي</span></a><a href="#/how" data-r="how" id="nav_how"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>كيف تطلب</span></a><a href="#/faq" data-r="faq" id="nav_faq"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></svg><span>الأسئلة</span></a></nav>
 <div class="page on" id="home">
 <div class="homegrid"><div class="sidecats"><a href="#/school" data-sc="school"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg><span>المدرسة</span></a><a href="#/teacher" data-sc="teacher"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M8 20l4-5 4 5"/></svg><span>المعلم</span></a><a href="#/bundles" data-sc="bundles"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-4-6-3-4 0M12 8c2-4 6-3 4 0"/></svg><span>الباقات</span></a><a href="#/gift" data-sc="gift"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>هدية لكم</span></a><a href="#/ai" data-sc="ai"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg><span>الذكاء الاصطناعي</span></a><a href="#/how" data-sc="how"><svg class="si" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>كيف تطلب</span></a></div>
@@ -729,6 +729,7 @@ function tab(n){document.getElementById('p1').style.display=n==1?'grid':'none';d
 <div class="db"><div id="items"></div><div class="tot"><span>الإجمالي</span><span id="tot">0 ج.م</span></div>
 <label>الاسم</label><input id="n"><label>رقم الموبايل</label><input id="ph" inputmode="tel"><label>المدرسة / الجهة</label><input id="sc">
 <label>طريقة الدفع</label><select id="pm"></select><div id="pnote" class="note" style="margin-bottom:6px"></div>
+<div id="rcw"><label>صورة إيصال التحويل (اختياري)</label><input type="file" id="rcf" accept="image/jpeg,image/png,image/webp,image/*" onchange="rcPick(this)"><div id="rcst" class="note"></div><p class="note">لو دفعت كاش في المدرسة مش محتاج ترفع إيصال. الصورة تُصغَّر تلقائيًا قبل الإرسال.</p></div>
 <button class="b p" style="width:100%;margin-top:10px" onclick="send()">إتمام الطلب عبر واتساب</button>
 <p class="note">سيفتح واتساب برسالة جاهزة. اضغط إرسال لإتمام الطلب. لا يتم سحب أي مبلغ من هنا.</p></div></aside>
 <div id="modal" onclick="if(event.target==this)this.classList.remove('open')"><div class="box" id="mb"></div></div>
@@ -807,7 +808,7 @@ document.getElementById("gift").style.display=C.gift?"":"none";document.getEleme
 banner(bi);route(true);
 if(document.getElementById("paystrip"))document.getElementById("paystrip").innerHTML=C.pay.filter(p=>p.on).map(p=>`<span>${esc(p.n)}</span>`).join("");
 const pm=document.getElementById("pm"),cur=pm.value;pm.innerHTML=C.pay.filter(p=>p.on).map(p=>`<option>${esc(p.n)}</option>`).join("");if([...pm.options].some(o=>o.text==cur))pm.value=cur;payNote();
-document.getElementById("draftbar").style.display=isDraft?"block":"none";render()}
+document.getElementById("draftbar").style.display=isDraft?"block":"none";const rcw=document.getElementById("rcw");if(rcw)rcw.style.display=apiBase()?"":"none";render()}
 function payNote(){const p=C.pay.find(x=>x.n==pm.value);document.getElementById("pnote").textContent=payNoteText(p)}
 function add(id){cart[id]=(cart[id]||0)+1;render();openCart()}
 function ch(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
@@ -825,14 +826,63 @@ const getOrders=()=>{try{return JSON.parse(localStorage.getItem(OK)||"[]")}catch
 const putOrders=l=>{try{localStorage.setItem(OK,JSON.stringify(l))}catch(e){}updOrdBtn()};setTimeout(()=>{try{updAcc()}catch(e){}},0);
 function updOrdBtn(){const l=getOrders(),p=l.filter(o=>o.st=="pending").length;const b=document.getElementById("ordbtn");b.style.display=l.length?"":"none";b.innerHTML=sic("box")+`<span>طلباتي (${l.length})${p?" ●":""}</span>`;const md=document.getElementById("mdot");if(md)md.style.display=p?"":"none"}
 function orderMsg(o){return `طلب جديد ${o.no}\n`+o.items.map(i=>`- ${i.n} × ${i.q} = ${i.p*i.q} ج.م`).join("\n")+`\nالإجمالي: ${o.total} ج.م\nالاسم: ${o.name}\nالموبايل: ${o.phone}\nالجهة: ${o.school||"-"}\nطريقة الدفع: ${o.pay}`}
+let RC=null; // الإيصال المُجهَّز: {mime,b64}
+function rcClear(){RC=null;const f=document.getElementById("rcf");if(f)f.value="";const st=document.getElementById("rcst");if(st){st.className="note";st.textContent=""}}
+function rcShow(t){const st=document.getElementById("rcst");if(st){st.className="note";st.textContent=t||""}}
+async function shrinkImg(file){
+ const url=URL.createObjectURL(file);
+ try{
+  const img=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error("img"));im.src=url});
+  let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+  if(!w||!h)throw new Error("img");
+  const MAX=1600;
+  if(Math.max(w,h)>MAX){const k=MAX/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+  const cv=document.createElement("canvas"),cx=cv.getContext("2d");
+  const QS=[0.82,0.74,0.66,0.58,0.5,0.42,0.34];
+  let out=null;
+  for(let pass=0;pass<3;pass++){
+   cv.width=Math.max(1,Math.round(w));cv.height=Math.max(1,Math.round(h));
+   cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);
+   cx.drawImage(img,0,0,cv.width,cv.height);
+   for(const q of QS){
+    const d=cv.toDataURL("image/jpeg",q),b=d.split(",")[1]||"",by=Math.floor(b.length*3/4);
+    out={mime:"image/jpeg",b64:b,bytes:by};
+    if(by<=300*1024)return out;
+   }
+   w=Math.round(w*0.75);h=Math.round(h*0.75);
+  }
+  return out;
+ }finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+}
+async function rcPick(inp){
+ const f=inp.files&&inp.files[0];RC=null;
+ if(!f){rcShow("");return}
+ if(!/^image\//.test(f.type||"")){rcShow("الملف لازم يكون صورة (jpg أو png).");inp.value="";return}
+ if(f.size>15*1024*1024){rcShow("الصورة كبيرة جدًا (أقصى 15 ميجا). اختر صورة أصغر.");inp.value="";return}
+ rcShow("جارٍ تجهيز الصورة...");
+ try{
+  const o=await shrinkImg(f);RC={mime:o.mime,b64:o.b64};
+  const st=document.getElementById("rcst");
+  if(st){st.className="note";st.innerHTML=`✅ تم تجهيز الإيصال (${Math.max(1,Math.round(o.bytes/1024))} ك.ب) وسيُرسل مع الطلب. <button class="b" type="button" style="padding:4px 10px;font-size:13px" onclick="rcClear()">حذف</button>`}
+ }catch(e){RC=null;rcShow("تعذّر قراءة الصورة. جرّب صورة أخرى (jpg أو png).");inp.value=""}
+}
+async function postOrder(o,rc){
+ const send=async withRc=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),withRc?30000:12000);
+  const bd={items:o.items,name:o.name,phone:o.phone,school:o.school,pay:o.pay,pid:o.pid};
+  if(withRc)bd.rc={mime:withRc.mime,b64:withRc.b64};
+  try{const r=await fetch(apiBase()+"/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(bd),signal:ac.signal});clearTimeout(tm);const j=await r.json().catch(()=>({}));return{status:r.status,ok:r.ok,j}}catch(e){clearTimeout(tm);return{status:0,ok:false,j:{},net:1}}};
+ let r1=await send(rc);
+ if(rc&&!r1.ok){const r2=await send(null);if(r2.ok)return Object.assign(r2,{skipped:1});return r2.status?r2:r1}
+ return r1;
+}
 async function sendSrv(){if(!Object.keys(cart).length)return alert("السلة فارغة");if(!n.value.trim()||!ph.value.trim())return alert("أدخل الاسم ورقم الموبايل");
 if(window.__sending)return;window.__sending=1;
 const o={no:"ORD-"+Date.now().toString().slice(-6),ts:new Date().toISOString(),items:Object.entries(cart).map(([id,q])=>{const a=allItems().find(x=>x.id==id);return{n:a.n,q,p:a.p}}),name:n.value.trim(),phone:ph.value.trim(),school:sc.value.trim(),pay:pm.value,pid:pidOf(pm.value),st:"pending",user:curUser()};
-o.total=o.items.reduce((s,i)=>s+i.p*i.q,0);let ok=false,why="",info="",link="";
-try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);const r=await fetch(apiBase()+"/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({items:o.items,name:o.name,phone:o.phone,school:o.school,pay:o.pay,pid:o.pid}),signal:ac.signal});clearTimeout(tm);const j=await r.json().catch(()=>({}));if(r.ok&&j.no){o.no=j.no;o.total=j.total;o.srv=1;ok=true;info=j.pay_info||"";link=j.pay_link||""}else why=r.status==429?"طلبات كثيرة من نفس الجهاز، حاول لاحقاً":"رفض الخادم الطلب"}catch(e){why="تعذّر الاتصال بالخادم"}
-window.__sending=0;const l=getOrders();l.unshift(o);putOrders(l);cart={};render();closeAll();window.__waOut=o.no;
+o.total=o.items.reduce((s,i)=>s+i.p*i.q,0);let ok=false,why="",info="",link="",rcNote="";
+try{const r=await postOrder(o,RC);if(r.ok&&r.j&&r.j.no){o.no=r.j.no;o.total=r.j.total;o.srv=1;o.rc=r.j.rc?1:0;ok=true;info=r.j.pay_info||"";link=r.j.pay_link||"";if(r.skipped)rcNote="تم إرسال الطلب بدون الإيصال (تعذّر رفع الصورة)."}else why=(r.status==429||r.j.error=="too_many")?"طلبات كثيرة من نفس الجهاز، حاول لاحقاً":"رفض الخادم الطلب"}catch(e){why="تعذّر الاتصال بالخادم"}
+window.__sending=0;const l=getOrders();l.unshift(o);putOrders(l);cart={};render();closeAll();window.__waOut=o.no;if(ok)rcClear();
 const u="https://wa.me/"+C.wa+"?text="+encodeURIComponent(orderMsg(o));
-mb.innerHTML=ok?`<h2>✅ تم تسجيل طلبك</h2><p>رقم طلبك: <b style="font-size:20px">${esc(o.no)}</b></p><p class="note">احتفظ بالرقم لتتبع الطلب من أي جهاز عبر زر «تتبع طلبك».</p>${payBox(o,info,link)}<div class="row"><a class="b p" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">أرسل نسخة على واتساب (اختياري)</a><button class="b" onclick="openTrack('${o.no}')">🔎 تتبع الطلب</button><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`:`<h2>⚠️ لم يصل الطلب للخادم</h2><p class="note">${esc(why)}. طلبك محفوظ على جهازك فقط حتى الآن. اضغط الزر لإرساله لنا عبر واتساب حتى لا يضيع.</p>${payBox(o,"")}<div class="row"><a class="b p" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">أرسل الطلب عبر واتساب</a><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`;
+mb.innerHTML=ok?`<h2>✅ تم تسجيل طلبك</h2><p>رقم طلبك: <b style="font-size:20px">${esc(o.no)}</b></p><p class="note">احتفظ بالرقم لتتبع الطلب من أي جهاز عبر زر «تتبع طلبك».</p>${o.rc?`<p class="note" style="color:var(--gold2)">🧾 تم استلام إيصال الدفع وربطه بالطلب.</p>`:""}${rcNote?`<p class="note" style="color:#c0392b">${esc(rcNote)}</p>`:""}${payBox(o,info,link)}<div class="row"><a class="b p" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">أرسل نسخة على واتساب (اختياري)</a><button class="b" onclick="openTrack('${o.no}')">🔎 تتبع الطلب</button><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`:`<h2>⚠️ لم يصل الطلب للخادم</h2><p class="note">${esc(why)}. طلبك محفوظ على جهازك فقط حتى الآن. اضغط الزر لإرساله لنا عبر واتساب حتى لا يضيع.</p>${payBox(o,"")}<div class="row"><a class="b p" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">أرسل الطلب عبر واتساب</a><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`;
 modal.classList.add("open")}
 function openWa(o){window.__waOut=o.no;const u="https://wa.me/"+C.wa+"?text="+encodeURIComponent(orderMsg(o));window.open(u,"_blank")}
 function send(){return apiBase()?sendSrv():sendLocal()}
@@ -843,10 +893,10 @@ const l=getOrders();l.unshift(o);putOrders(l);cart={};render();closeAll();openWa
 const ST={pending:["⏳","بانتظار تأكيد الإرسال","#b26a00"],sent:["✔","تم الإرسال","#1b8a4b"],paid:["💳","تم استلام الدفع","#1976a2"],prep:["🛠","قيد التجهيز","#9a6b00"],done:["🎉","تم التسليم","#1b8a4b"]};
 function stLbl(o){const t=ST[o.st]||ST.pending;return `<span style="color:${t[2]}">${t[0]} ${t[1]}</span>`}
 function openTrack(no,msg){mb.innerHTML=`<h2>🔎 تتبع طلبك</h2><p class="note">اكتب رقم الطلب (مثال ORD-123456) لتعرف حالته.</p><label>رقم الطلب</label><input id="trkno" value="${esc(no||"")}" placeholder="ORD-123456" onkeydown="if(event.key=='Enter')doTrack()"><div class="row"><button class="b p" onclick="doTrack()">تتبع</button><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div><div id="trkres"></div>${apiBase()?'':'<p class="note" style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px">⚠️ نسخة تجريبية: التتبع هنا يعمل فقط على الطلبات المحفوظة في نفس المتصفح والجهاز. لتتبع الطلب من أي جهاز، وإرسال نسخة لرقم العميل، يلزم خادم صغير (سيُضاف لاحقاً).</p>'}`;modal.classList.add("open");if(no)doTrack()}
-function trkCard(o){return `<div class="ctl" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><b>${esc(o.no)}</b>${stLbl(o)}</div><div class="note">${new Date(o.ts).toLocaleString("ar-EG")}</div>${["pending","sent","paid","prep","done"].map(k=>{const r=["pending","sent","paid","prep","done"],on=r.indexOf(k)<=r.indexOf(o.st||"pending");return `<div style="padding:3px 0;color:${on?"var(--gold2)":"#666"}">${on?"●":"○"} ${ST[k][1]}</div>`}).join("")}${o.items.map(i=>`<div>${esc(i.n)} × ${i.q}</div>`).join("")}<div style="margin-top:6px;color:var(--gold2);font-weight:700">الإجمالي: ${o.total} ج.م · ${esc(o.pay)}</div></div>`}
+function trkCard(o){return `<div class="ctl" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><b>${esc(o.no)}</b>${stLbl(o)}</div><div class="note">${new Date(o.ts).toLocaleString("ar-EG")}</div>${["pending","sent","paid","prep","done"].map(k=>{const r=["pending","sent","paid","prep","done"],on=r.indexOf(k)<=r.indexOf(o.st||"pending");return `<div style="padding:3px 0;color:${on?"var(--gold2)":"#666"}">${on?"●":"○"} ${ST[k][1]}</div>`}).join("")}${o.rc?`<div style="padding:3px 0;color:var(--gold2)">🧾 تم استلام إيصال الدفع</div>`:""}${o.items.map(i=>`<div>${esc(i.n)} × ${i.q}</div>`).join("")}<div style="margin-top:6px;color:var(--gold2);font-weight:700">الإجمالي: ${o.total} ج.م · ${esc(o.pay)}</div></div>`}
 async function doTrack(){const v=trkno.value.trim().toUpperCase().replace(/\s/g,"");if(!v){trkres.innerHTML="";return}
 let o=null,msg="";
-if(apiBase()&&/^ORD-[A-Z2-9]{8}$/.test(v)){trkres.innerHTML='<p class="note">جارٍ البحث...</p>';try{const r=await fetch(apiBase()+"/api/track?no="+encodeURIComponent(v));if(r.ok){const j=await r.json();o={no:j.no,ts:j.ts,st:j.st,pay:j.pay,total:j.total,items:j.items}}else if(r.status==429)msg="محاولات كثيرة، حاول بعد قليل.";else msg="لم نجد هذا الرقم."}catch(e){msg="تعذّر الاتصال بالخادم."}}
+if(apiBase()&&/^ORD-[A-Z2-9]{8}$/.test(v)){trkres.innerHTML='<p class="note">جارٍ البحث...</p>';try{const r=await fetch(apiBase()+"/api/track?no="+encodeURIComponent(v));if(r.ok){const j=await r.json();o={no:j.no,ts:j.ts,st:j.st,pay:j.pay,total:j.total,items:j.items,rc:j.rc?1:0}}else if(r.status==429)msg="محاولات كثيرة، حاول بعد قليل.";else msg="لم نجد هذا الرقم."}catch(e){msg="تعذّر الاتصال بالخادم."}}
 if(!o&&!msg||(!o&&getOrders().find(x=>x.no==v))){const lo=getOrders().find(x=>x.no==v);if(lo){o=lo;msg=""}else if(!msg)msg="لم نجد هذا الرقم في هذا المتصفح."}
 trkres.innerHTML=o?trkCard(o):`<p style="color:#c0392b">${esc(msg||"لم نجد هذا الرقم.")}</p>`}
 function openOrders(hl){const l=getOrders();const ho=hl&&l.find(x=>x.no==hl);mb.innerHTML=`<h2>📦 طلباتي</h2>${ho&&ho.st=="pending"?payBox(ho,""):""}<p class="note">الموقع لا يستطيع معرفة هل وصلت رسالة واتساب فعلاً. إذا أرسلتها اضغط «تم الإرسال». وإن لم تُرسل اضغط «إعادة الإرسال».</p>`+(l.length?l.map(o=>`<div class="ctl" style="margin:10px 0;${o.no==hl?"border-color:var(--gold)":""}"><div style="display:flex;justify-content:space-between"><b>${esc(o.no)}</b>${stLbl(o)}</div><div class="note">${new Date(o.ts).toLocaleString("ar-EG")}</div>${o.items.map(i=>`<div>${esc(i.n)} × ${i.q} <span class="note">= ${i.p*i.q} ج.م</span></div>`).join("")}<div style="margin-top:6px;color:var(--gold2);font-weight:700">الإجمالي: ${o.total} ج.م · ${esc(o.pay)}</div><div class="row"><button class="b" onclick="openTrack('${o.no}')">🔎 تتبع</button><button class="b p" onclick="resend('${o.no}')">إعادة الإرسال عبر واتساب</button>${o.st=="sent"?"":`<button class="b" onclick="markSent('${o.no}')">تم الإرسال ✓</button>`}</div></div>`).join(""):'<p class="note">لا توجد طلبات.</p>')+`<div class="row"><button class="b" onclick="modal.classList.remove('open')">إغلاق</button>${l.length?`<button class="b" onclick="if(confirm('مسح سجل الطلبات من هذا المتصفح؟')){putOrders([]);openOrders()}">مسح السجل</button>`:""}</div>`;modal.classList.add("open")}
@@ -870,7 +920,7 @@ function xferText(o,info){const p=payOf(o);const it=o.items.map(i=>i.n+(i.q>1?" 
 function copyX(no){const o=getOrders().find(x=>x.no==no)||window.__lastOrd;if(!o)return;const t=xferText(o,window.__lastInfo||privD(payOf(o)));const ok=()=>alert("تم نسخ نص التحويل");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>prompt("انسخ النص:",t));else prompt("انسخ النص:",t)}
 function payBox(o,info,link){const p=payOf(o);if(isCashPay(p))return `<div class="ctl" style="margin:10px 0;border-color:var(--gold)"><b>💳 الدفع: ${esc(o.pay||p.n)}</b><div class="note">${esc(payNoteText(p))}</div>${o.total?`<p style="margin:8px 0 0">المبلغ المطلوب: <b>${o.total} ج.م</b></p>`:""}</div>`;link=(link||privL(p)||"").trim();if(!/^https:\/\/[^\s"<>]+$/.test(link))link="";const bank=p.k=="bank";info=fillT(info||privD(p)||"",o).trim();window.__lastOrd=o;window.__lastInfo=info;
 const wa="https://wa.me/"+C.wa+"?text="+encodeURIComponent(`أنا حوّلت للطلب ${o.no} بمبلغ ${o.total} ج.م، وده إيصال التحويل:`);
-return `<div class="ctl" style="margin:10px 0;border-color:var(--gold)"><b>💳 الدفع: ${esc(o.pay)}</b>${p.t?`<div class="note">${esc(p.t)}</div>`:""}${info?`<p style="margin:8px 0 4px">${bank?"بيانات التحويل (للشركات):":`حوّل <b>${o.total} ج.م</b> على ${/@/.test(info)?"عنوان إنستاباي":"الرقم"}:`}</p><pre style="white-space:pre-wrap;font:inherit;font-weight:700;direction:ltr;text-align:start;user-select:all;margin:0 0 8px">${esc(info)}</pre><p class="note" style="margin:4px 0">نص التحويل الجاهز (الصقه في رسالة التحويل):</p><pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:#f1f4f2;color:#14213d;padding:10px;border-radius:8px;margin:0 0 8px;user-select:all">${esc(xferText(o,info))}</pre><button class="b p" onclick="copyX('${esc(o.no)}')">📋 انسخ نص التحويل</button>`:`<p class="note">سنرسل لك بيانات التحويل على واتساب بعد استلام طلبك.</p>`}${link?`<p style="margin:8px 0"><a class="b p" href="${esc(link)}" target="_blank" rel="noopener" style="text-decoration:none">💸 افتح لينك ${p.id=="instapay"?"إنستاباي":"الدفع"}</a></p>`:""}<p class="note">بعد التحويل ابعت صورة التحويل على واتساب مع رقم الطلب <b>${esc(o.no)}</b> ويتأكد طلبك.</p><a class="b" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none">📎 أرسل صورة التحويل على واتساب</a></div>`}
+return `<div class="ctl" style="margin:10px 0;border-color:var(--gold)"><b>💳 الدفع: ${esc(o.pay)}</b>${p.t?`<div class="note">${esc(p.t)}</div>`:""}${info?`<p style="margin:8px 0 4px">${bank?"بيانات التحويل (للشركات):":`حوّل <b>${o.total} ج.م</b> على ${/@/.test(info)?"عنوان إنستاباي":"الرقم"}:`}</p><pre style="white-space:pre-wrap;font:inherit;font-weight:700;direction:ltr;text-align:start;user-select:all;margin:0 0 8px">${esc(info)}</pre><p class="note" style="margin:4px 0">نص التحويل الجاهز (الصقه في رسالة التحويل):</p><pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:#f1f4f2;color:#14213d;padding:10px;border-radius:8px;margin:0 0 8px;user-select:all">${esc(xferText(o,info))}</pre><button class="b p" onclick="copyX('${esc(o.no)}')">📋 انسخ نص التحويل</button>`:`<p class="note">سنرسل لك بيانات التحويل على واتساب بعد استلام طلبك.</p>`}${link?`<p style="margin:8px 0"><a class="b p" href="${esc(link)}" target="_blank" rel="noopener" style="text-decoration:none">💸 افتح لينك ${p.id=="instapay"?"إنستاباي":"الدفع"}</a></p>`:""}${o.rc?`<p class="note" style="color:var(--gold2)">🧾 تم استلام إيصال الدفع لهذا الطلب.</p>`:""}<p class="note">بعد التحويل ابعت صورة التحويل على واتساب مع رقم الطلب <b>${esc(o.no)}</b> ويتأكد طلبك.</p><a class="b" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none">📎 أرسل صورة التحويل على واتساب</a></div>`}
 const getPriv=()=>{try{return JSON.parse(localStorage.getItem("shopPriv")||"{}")}catch(e){return{}}};
 function payLine(o){const p=payOf(o);if(isCashPay(p))return "الدفع كاش: "+payNoteText(p);const v=privD(p);if(!v)return `حوّل ${o.total} ج.م عبر ${o.pay} على: [ضع رقم الدفع هنا]`;if(/\{total\}|\{no\}/.test(v))return fillT(v,o);return p.k=="bank"?`للشركات: تحويل بنكي أو فاتورة رسمية. بيانات التحويل: ${v}`:`حوّل ${o.total} ج.م على الرقم: ${v}`}
 function confMsg(o){const it=o.items.map(i=>`- ${i.n} × ${i.q} = ${i.p*i.q} ج.م`).join("\n");return (C.ctpl||DEF.ctpl).replace(/\{name\}/g,o.name).replace(/\{no\}/g,o.no).replace(/\{total\}/g,o.total).replace(/\{items\}/g,it).replace(/\{method\}/g,o.pay).replace(/\{payline\}/g,payLine(o))}
@@ -921,6 +971,8 @@ function alogout(){tokSet("");authed=false;adminShow()}
 async function adminApi(path,opt){opt=opt||{};opt.headers=Object.assign({"content-type":"application/json",authorization:"Bearer "+tokGet()},opt.headers||{});const r=await fetch(apiBase()+path,opt);if(r.status==401){tokSet("");loginForm("انتهت الجلسة، سجّل الدخول من جديد");throw new Error("401")}return r}
 async function loadSrv(){srvMsg="جارٍ التحميل...";drawAdmin();try{const r=await adminApi("/api/admin/orders");const j=await r.json();srvOrders=j.orders||[];srvMsg=""}catch(e){if(String(e.message)=="401")return;srvMsg="تعذّر تحميل الطلبات من الخادم"}drawAdmin()}
 function gotoTab(t){atab=t;if(t=='pay')loadPriv(true);if(t=="ord"&&apiBase())loadSrv();else drawAdmin()}
+function rcExt(t){t=String(t||"").toLowerCase();return t=="image/png"?"png":t=="image/webp"?"webp":"jpg"}
+async function rcOpen(no){if(!apiBase()||!tokGet())return alert("الإيصال يُعرض من الخادم بعد تسجيل الدخول.");mb.innerHTML=`<h2>🧾 إيصال ${esc(no)}</h2><p class="note">جارٍ تحميل الصورة...</p>`;modal.classList.add("open");try{const r=await adminApi("/api/admin/receipt?no="+encodeURIComponent(no));if(!r.ok){mb.innerHTML=`<h2>🧾 إيصال ${esc(no)}</h2><p style="color:#c0392b">${r.status==404?"لا يوجد إيصال محفوظ لهذا الطلب.":"تعذّر تحميل الإيصال ("+r.status+")"}</p><div class="row"><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`;return}const b=await r.blob(),u=URL.createObjectURL(b);mb.innerHTML=`<h2>🧾 إيصال ${esc(no)}</h2><img src="${u}" alt="إيصال ${esc(no)}" style="max-width:100%;max-height:60vh;border-radius:10px;background:#fff;display:block;margin:0 auto"><p class="note">${Math.max(1,Math.round(b.size/1024))} ك.ب · ${esc(b.type||"")}</p><div class="row"><a class="b p" href="${u}" download="receipt-${esc(no)}.${rcExt(b.type)}" style="text-decoration:none">⬇️ تنزيل الصورة</a><a class="b" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">فتح في تبويب</a><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`}catch(e){if(String(e.message)!="401")mb.innerHTML=`<h2>🧾 إيصال ${esc(no)}</h2><p style="color:#c0392b">تعذّر الاتصال بالخادم</p><div class="row"><button class="b" onclick="modal.classList.remove('open')">إغلاق</button></div>`}}
 const findOrd=no=>srvOrders.find(x=>x.no==no)||getOrders().find(x=>x.no==no);
 async function setSt2(no,v){if(!apiBase())return setSt(no,v);try{const r=await adminApi("/api/admin/orders/status",{method:"POST",body:JSON.stringify({no,st:v})});if(!r.ok)throw 0;const o=srvOrders.find(x=>x.no==no);if(o)o.st=v}catch(e){if(String(e.message)!="401")alert("تعذّر تغيير الحالة");loadSrv()}}
 async function testApi(){const el=document.getElementById("apist");el.textContent="جارٍ الاختبار...";try{const r=await fetch(apiBase()+"/api/health");const j=await r.json();el.textContent=j.ok?"✅ الخادم يعمل":"⚠️ رد غير متوقع"}catch(e){el.textContent="❌ لا يمكن الوصول للخادم (تحقق من العنوان)"}}
@@ -935,7 +987,7 @@ if(atab=="gen")h+=`<div class="ctl">${fld("اسم المتجر","store",C.store)
 if(atab=="apps")h+=C.apps.map((a,i)=>`<details class="ctl" style="margin-bottom:10px"><summary>${esc(a.i)} ${esc(a.n)} · ${a.p} ج.م ${a.on?"":"(مخفي)"}</summary>${fld("الاسم",`apps.${i}.n`,a.n)}${fld("الأيقونة (إيموجي)",`apps.${i}.i`,a.i)}${fld("الوصف",`apps.${i}.d`,a.d)}${fld("رابط فيديو العرض (يوتيوب / تيك توك / أي رابط، اختياري)",`apps.${i}.v`,a.v||"")}<label>المزايا (كل سطر ميزة)</label><textarea data-p="apps.${i}.f" data-a="1">${esc(a.f.join("\n"))}</textarea>${fld("السعر (ج.م)",`apps.${i}.p`,a.p,"n")}<label>القسم</label><select data-p="apps.${i}.s"><option value="school" ${a.s=="school"?"selected":""}>المدرسة</option><option value="teacher" ${a.s=="teacher"?"selected":""}>المعلم</option></select>${chk("ظاهر في الموقع",`apps.${i}.on`,a.on)}<button class="b" onclick="if(confirm('حذف؟')){C.apps.splice(${i},1);persist();drawAdmin()}">حذف التطبيق</button></details>`).join("")+`<button class="b p" onclick="C.apps.push({id:'a'+Date.now(),s:'school',i:'🆕',n:'تطبيق جديد',d:'',f:[],p:0,on:true});persist();drawAdmin()">+ إضافة تطبيق</button>`;
 if(atab=="bun")h+=C.bundles.map((b,i)=>`<details class="ctl" style="margin-bottom:10px"><summary>${esc(b.i)} ${esc(b.n)} · ${bp(b)} ج.م ${b.on?"":"(مخفية)"}</summary>${fld("الاسم",`bundles.${i}.n`,b.n)}${fld("الأيقونة",`bundles.${i}.i`,b.i)}${fld("الوصف",`bundles.${i}.d`,b.d)}${fld("نسبة الخصم %",`bundles.${i}.off`,b.off,"n")}${fld("سعر ثابت (اتركه 0 ليُحسب تلقائياً من الخصم)",`bundles.${i}.p`,b.p,"n")}<label>التطبيقات داخل الباقة</label>${C.apps.map(a=>`<label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" style="width:auto;margin:0" data-b="${i}:${a.id}" ${b.ids.includes(a.id)?"checked":""}> ${esc(a.n)}</label>`).join("")}${chk("ظاهرة في الموقع",`bundles.${i}.on`,b.on)}<button class="b" onclick="if(confirm('حذف؟')){C.bundles.splice(${i},1);persist();drawAdmin()}">حذف الباقة</button></details>`).join("")+`<button class="b p" onclick="C.bundles.push({id:'b'+Date.now(),i:'🎁',n:'باقة جديدة',d:'',ids:[],off:10,p:0,on:true});persist();drawAdmin()">+ إضافة باقة</button>`;
 if(atab=="pay"){payNorm();const pv=getPv();h+=`<p class="note" style="color:var(--gold2)">🔒 الرقم أو بيانات التحويل لكل طريقة سرّية: لا تدخل ملف settings.json ولا «نشر الإعدادات». تُحفظ في هذا المتصفح، وإذا كان الخادم متصلاً تُحفظ عليه أيضاً (تظهر فقط لمن يُتمّ طلباً ولمن يدخل لوحة التحكم). إن تركت الحقل فارغاً لطرق المحافظ يُستخدم الرقم الافتراضي ${DEFNUM}. إنستاباي له عنوان ولينك افتراضيان محفوظان في الكود.</p><p class="note">«الملاحظة القصيرة» عامة (يراها كل الزوار): لا تكتب فيها أرقاماً. طريقة «كاش» ليس لها بيانات تحويل: تظهر للعميل بالاسم والملاحظة فقط.</p><p class="note" id="pvst"></p>`+C.pay.map((p,i)=>`<div class="ctl" style="margin-bottom:10px"><div class="row" style="align-items:center"><b>${i+1}</b>${chk("مفعّلة",`pay.${i}.on`,p.on)}<button class="b" onclick="payMove(${i},-1)" ${i?"":"disabled"}>▲</button><button class="b" onclick="payMove(${i},1)" ${i<C.pay.length-1?"":"disabled"}>▼</button><button class="b" onclick="payDel(${i})">🗑 حذف</button></div>${fld("اسم الطريقة",`pay.${i}.n`,p.n)}<label>النوع</label><select data-p="pay.${i}.k" onchange="payKind(this)"><option value="wallet" ${p.k!="bank"&&p.k!="cash"?"selected":""}>محفظة / إنستاباي (رقم)</option><option value="bank" ${p.k=="bank"?"selected":""}>تحويل بنكي / شركات (بيانات حساب أو فاتورة)</option><option value="cash" ${p.k=="cash"?"selected":""}>كاش (بدون بيانات تحويل)</option></select>${fld(p.k=="cash"?"ملاحظة الكاش التي تظهر للعميل (مثال: الدفع كاش في المدرسة)":"ملاحظة قصيرة تظهر للعميل (عامة)",`pay.${i}.t`,p.t||"")}${p.k=="cash"?"":`<label>🔒 الرقم أو بيانات التحويل (سري)${p.k=="bank"?"":" — الافتراضي "+(DEFPV[p.id]?DEFPV[p.id].d:DEFNUM)}</label><textarea data-pd="${esc(p.id)}" style="min-height:64px" placeholder="${p.k=="bank"?"اسم البنك، رقم الحساب/IBAN، اسم المستفيد":"01xxxxxxxxx"}">${esc((pv[p.id]||{}).d||"")}</textarea><label>🔗 لينك الدفع (اختياري، سري، https فقط)${DEFPV[p.id]?" — الافتراضي مضبوط":""}</label><input data-pl="${esc(p.id)}" dir="ltr" value="${esc((pv[p.id]||{}).l||"")}" placeholder="${esc(DEFPV[p.id]?DEFPV[p.id].l:"https://...")}">`}</div>`).join("")+`<button class="b p" onclick="payAdd()">+ إضافة طريقة دفع</button>`}
-if(atab=="ord"){const srv=!!apiBase(),l=srv?srvOrders:getOrders();h+=`<div class="ctl"><p class="note">${srv?"الطلبات محفوظة على الخادم وتظهر من أي جهاز. تغيير الحالة يراه العميل في صفحة التتبع.":"تجريبي: تظهر هنا الطلبات المحفوظة في هذا المتصفح فقط. اربط الخادم لحفظ الطلبات ورؤيتها من أي جهاز."}</p>${srv?`<div class="row"><button class="b" onclick="loadSrv()">🔄 تحديث</button><span class="note">${esc(srvMsg)}</span></div>`:""}`+(l.length?l.map(o=>`<div class="ctl" style="margin:8px 0"><b>${esc(o.no)}</b> · ${esc(o.name)} · ${o.total} ج.م<br><select onchange="setSt2('${o.no}',this.value)">${Object.keys(ST).map(k=>`<option value="${k}" ${o.st==k?"selected":""}>${ST[k][1]}</option>`).join("")}</select><div class="note">${esc(o.phone)} · ${new Date(o.ts).toLocaleString("ar-EG")}${o.user?" · حساب: "+esc(o.user):""}</div><details><summary class="note">معاينة رسالة التأكيد</summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:#0b0f14;padding:10px;border-radius:8px">${esc(confMsg(o))}</pre></details><div class="row"><button class="b p" onclick="copyConf('${o.no}')">📋 نسخ رسالة التأكيد</button><button class="b" onclick="waConf('${o.no}')">فتح واتساب العميل</button>${typeof ivOrdBtn==="function"?ivOrdBtn(o.no):""}</div></div>`).join(""):`<p class="note">${srvMsg?"":"لا توجد طلبات."}</p>`)+`</div>`}
+if(atab=="ord"){const srv=!!apiBase(),l=srv?srvOrders:getOrders();h+=`<div class="ctl"><p class="note">${srv?"الطلبات محفوظة على الخادم وتظهر من أي جهاز. تغيير الحالة يراه العميل في صفحة التتبع.":"تجريبي: تظهر هنا الطلبات المحفوظة في هذا المتصفح فقط. اربط الخادم لحفظ الطلبات ورؤيتها من أي جهاز."}</p>${srv?`<div class="row"><button class="b" onclick="loadSrv()">🔄 تحديث</button><span class="note">${esc(srvMsg)}</span></div>`:""}`+(l.length?l.map(o=>`<div class="ctl" style="margin:8px 0"><b>${esc(o.no)}</b> · ${esc(o.name)} · ${o.total} ج.م<br><select onchange="setSt2('${o.no}',this.value)">${Object.keys(ST).map(k=>`<option value="${k}" ${o.st==k?"selected":""}>${ST[k][1]}</option>`).join("")}</select><div class="note">${esc(o.phone)} · ${new Date(o.ts).toLocaleString("ar-EG")}${o.user?" · حساب: "+esc(o.user):""}</div><details><summary class="note">معاينة رسالة التأكيد</summary><pre style="white-space:pre-wrap;font:inherit;font-size:14px;background:#0b0f14;padding:10px;border-radius:8px">${esc(confMsg(o))}</pre></details><div class="row">${o.rc?`<button class="b" onclick="rcOpen('${o.no}')">🧾 الإيصال</button>`:""}<button class="b p" onclick="copyConf('${o.no}')">📋 نسخ رسالة التأكيد</button><button class="b" onclick="waConf('${o.no}')">فتح واتساب العميل</button>${typeof ivOrdBtn==="function"?ivOrdBtn(o.no):""}</div></div>`).join(""):`<p class="note">${srvMsg?"":"لا توجد طلبات."}</p>`)+`</div>`}
 if(atab=="exp")h+=`<div class="ctl" style="margin-bottom:12px"><p><b>🌐 الخادم (Cloudflare Worker)</b></p>${fld("عنوان الخادم","api",C.api||"")}<div class="row"><button class="b" onclick="testApi()">اختبار الاتصال</button><button class="b p" onclick="pubSettings()" ${apiBase()?"":"disabled"}>نشر الإعدادات للزوار</button></div><p class="note" id="apist"></p><p class="note">«نشر الإعدادات» يرسل كل التعديلات الحالية (بدون كلمة المرور وبدون أرقام الدفع الخاصة) إلى الخادم فيراها كل الزوار فوراً، دون رفع ملفات. وللزوار الذين يفتحون ملفاً لا يحمل عنوان الخادم: ضع العنوان في السطر const API_URL في أعلى السكربت.</p></div><div class="ctl"><p><b>كيف تظهر تعديلاتك للزوار؟</b></p><p class="note">الصفحة ملف ثابت. كل تعديل هنا يُحفظ كمسودة في متصفحك أنت فقط، ولا يراه الزوار. للنشر: 1) اضغط «تنزيل settings.json» 2) ارفع الملف بجانب ملف الموقع (بنفس المجلد) على الاستضافة وبنفس الاسم settings.json. الموقع يقرأ الملف تلقائياً عند فتحه. (إن أردت تعديل مباشر دون رفع ملفات نحتاج خادماً صغيراً لاحقاً.)</p><button class="b p" onclick="dlJson()">تنزيل settings.json</button><label>استيراد ملف إعدادات</label><input type="file" accept=".json" onchange="impJson(this)"><button class="b" style="margin-top:10px" onclick="if(confirm('مسح المسودة والعودة للإعدادات المنشورة؟')){localStorage.removeItem('shopDraft');location.reload()}">مسح المسودة</button></div>`;
 adm.innerHTML=h+"</div>";window.__admDone=true}
 function setPath(p,v){const k=p.split(".");let o=C;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
@@ -1124,7 +1176,7 @@ updOrdBtn();loadCfg();
   window.GFT_TS = TS;
 })();
 </script><script>if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){try{setLang();buildPicks(1);buildPicks(2);buildGal();drawD1();drawD2();drawCv()}catch(e){}})}</script><script>
-/* ================= our-goal v1.0.17 — قسم الفواتير ================= */
+/* ================= our-goal v1.0.18 — قسم الفواتير ================= */
 var IV_KEY = "shopInv";
 var ivDB = null,
   ivM = "list",
@@ -1310,6 +1362,7 @@ function ivDel(id) {
     return x.id !== id;
   });
   ivStore();
+  if (ivSrvOn()) ivSrvDel(id);
   ivM = "list";
   ivDraft = null;
   ivRender();
@@ -1328,6 +1381,7 @@ function ivDup(id) {
   c.ts = Date.now();
   ivDB.list.unshift(c);
   ivStore();
+  if (ivSrvOn()) ivSrvPut([c]);
   ivEdit(c.id);
 }
 function ivDemo() {
@@ -1419,7 +1473,9 @@ function ivSaveDraft() {
   else l.unshift(copy);
   var m = /^INV-\d{4}-(\d+)$/.exec(o.no || "");
   if (m) ivDB.seq = Math.max(ivDB.seq || 0, +m[1]);
-  return ivStore();
+  var ok = ivStore();
+  if (ok && ivSrvOn()) ivSrvPut([copy]);
+  return ok;
 }
 
 /* ---------------- access: only after admin login ---------------- */
@@ -1504,7 +1560,9 @@ function ivListHTML() {
     '<div class="iv-row"><button class="b p" onclick="ivNew()">+ أنشئ فاتورة لعميل</button>' +
     '<button class="b" onclick="ivGoOrders()">فاتورة من طلب</button>' +
     '<button class="b" onclick="ivBackup()">نسخة احتياطية</button>' +
-    '<label class="b" style="cursor:pointer">استيراد<input type="file" accept=".json,application/json" style="display:none" onchange="ivRestore(this)"></label></div></div>';
+    '<label class="b" style="cursor:pointer">استيراد<input type="file" accept=".json,application/json" style="display:none" onchange="ivRestore(this)"></label>' +
+    (ivSrvOn() ? '<button class="b" onclick="ivSrvPull(1)">☁️ تحديث من السيرفر</button>' : '') +
+    '</div><p class="note ivSyncSt" style="margin:6px 0 0">' + ivEsc(ivSrvSt) + "</p></div>";
   var stats =
     '<div class="iv-stats">' +
     '<div class="iv-stat"><span>عدد الفواتير</span><b>' +
@@ -1678,7 +1736,7 @@ function ivEditorHTML() {
       ? "البيانات والمنتجات اتنسخت من الطلب. عدّل اللي تحبه، وبعدين «حفظ ومعاينة»."
       : "اكتب اسم العميل والمنتج والسعر، وبعدين «حفظ ومعاينة» عشان تشوف الفاتورة وتطبعها PDF.") +
     "</p></div>" +
-    '<div class="iv-row"><button class="b" onclick="ivBack()">رجوع</button><button class="b p" onclick="ivPrev()">حفظ ومعاينة</button></div></div>' +
+    '<div class="iv-row"><button class="b" onclick="ivBack()">رجوع</button><button class="b p" onclick="ivPrev()">حفظ ومعاينة</button></div><p class="note ivSyncSt" style="margin:6px 0 0">' + ivEsc(ivSrvSt) + "</p></div>" +
     /* invoice meta */
     '<div class="iv-card"><h3>بيانات الفاتورة</h3><div class="iv-grid">' +
     '<div><label>رقم الفاتورة</label><input id="ivNo" value="' +
@@ -1952,6 +2010,7 @@ function ivNewFromOrder(no) {
   var m = /^INV-\d{4}-(\d+)$/.exec(o.no || "");
   if (m) ivDB.seq = Math.max(ivDB.seq || 0, +m[1]);
   ivStore();
+  if (ivSrvOn()) ivSrvPut([o]);
   ivGo(o.id, "edit");
 }
 function ivOrdBtn(no) {
@@ -2385,14 +2444,17 @@ function ivRestore(inp) {
       ivDB.list.forEach(function (x) {
         have[x.id] = 1;
       });
-      var added = 0;
+      var added = 0,
+        addedList = [];
       l.forEach(function (x) {
         if (!x || !x.id || have[x.id]) return;
         ivDB.list.push(x);
+        addedList.push(x);
         added++;
       });
       if (j && +j.seq > (ivDB.seq || 0)) ivDB.seq = +j.seq;
       ivStore();
+      if (ivSrvOn() && addedList.length) ivSrvPut(addedList);
       ivM = "list";
       ivRender();
       alert("تم استيراد " + added + " فاتورة");
@@ -2402,6 +2464,113 @@ function ivRestore(inp) {
     inp.value = "";
   };
   r.readAsText(f);
+}
+
+/* ---------------- server sync (الفواتير على السيرفر + كاش محلي) ---------------- */
+var ivSrvSt = "";
+function ivSrvOn() {
+  try {
+    return (
+      typeof apiBase === "function" && !!apiBase() &&
+      typeof tokGet === "function" && !!tokGet()
+    );
+  } catch (e) {
+    return false;
+  }
+}
+function ivSrvStSet(t) {
+  ivSrvSt = t || "";
+  var l = document.querySelectorAll(".ivSyncSt");
+  for (var i = 0; i < l.length; i++) l[i].textContent = ivSrvSt;
+}
+async function ivSrvPut(list) {
+  if (!ivSrvOn() || !list || !list.length) return 0;
+  try {
+    var body = {
+      invoices: list.map(function (o) {
+        return { id: o.id, ts: +o.ts || Date.now(), data: o };
+      }),
+    };
+    var r = await adminApi("/api/admin/invoices", { method: "PUT", body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(r.status);
+    ivSrvStSet("☁️ محفوظ على السيرفر · " + new Date().toLocaleTimeString("ar-EG"));
+    return 1;
+  } catch (e) {
+    if (String(e.message) === "401") return 0;
+    ivSrvStSet("⚠️ محفوظ على الجهاز فقط — تعذّر الحفظ على السيرفر");
+    return 0;
+  }
+}
+async function ivSrvDel(id) {
+  if (!ivSrvOn()) return 0;
+  try {
+    var r = await adminApi("/api/admin/invoices?id=" + encodeURIComponent(id), { method: "DELETE" });
+    if (!r.ok) throw new Error(r.status);
+    ivSrvStSet("🗑️ اتحذفت من السيرفر");
+    return 1;
+  } catch (e) {
+    if (String(e.message) === "401") return 0;
+    ivSrvStSet("⚠️ اتحذفت من الجهاز بس — تعذّر الحذف من السيرفر، هترجع عند التحديث");
+    await ivSrvPull();
+    return 0;
+  }
+}
+async function ivSrvPull(manual) {
+  if (!ivSrvOn()) {
+    if (manual) alert("سجّل الدخول من لوحة التحكم الأول عشان تتزامن الفواتير مع السيرفر.");
+    return 0;
+  }
+  ivLoad();
+  try {
+    var r = await adminApi("/api/admin/invoices");
+    if (!r.ok) throw new Error(r.status);
+    var j = await r.json();
+    var srv = (j.invoices || [])
+      .map(function (x) {
+        return x && x.data;
+      })
+      .filter(function (x) {
+        return x && x.id;
+      });
+    var map = {},
+      srvIds = {},
+      localOnly = [];
+    srv.forEach(function (x) {
+      map[x.id] = x;
+      srvIds[x.id] = 1;
+    });
+    ivDB.list.forEach(function (x) {
+      if (!x || !x.id) return;
+      if (!srvIds[x.id]) {
+        map[x.id] = x;
+        localOnly.push(x); // موجود على الجهاز بس → يترفع للسيرفر (أول مرة ولو النت كان قاطع)
+        return;
+      }
+      if ((+x.ts || 0) > (+map[x.id].ts || 0)) map[x.id] = x; // الأحدث يفوز
+    });
+    ivDB.list = Object.keys(map).map(function (k) {
+      return map[k];
+    });
+    ivDB.list.sort(function (a, b) {
+      return (b.ts || 0) - (a.ts || 0);
+    });
+    var mx = 0;
+    ivDB.list.forEach(function (o) {
+      var m = /^INV-\d{4}-(\d+)$/.exec(o.no || "");
+      if (m) mx = Math.max(mx, +m[1]);
+    });
+    ivDB.seq = Math.max(ivDB.seq || 0, mx);
+    ivStore();
+    if (localOnly.length) await ivSrvPut(localOnly);
+    ivSrvStSet("☁️ متزامن مع السيرفر · " + new Date().toLocaleTimeString("ar-EG"));
+    if (ivM === "list") ivRender();
+    return 1;
+  } catch (e) {
+    if (String(e.message) === "401") return 0;
+    ivSrvStSet("⚠️ تعذّر الاتصال بالسيرفر — شغال على النسخة المحفوظة على الجهاز");
+    if (ivM === "list") ivRender();
+    return 0;
+  }
 }
 
 /* ---------------- router ---------------- */
@@ -2433,6 +2602,7 @@ function ivRoute() {
   if (location.hash.replace(/^#\/?/, "").split("?")[0] !== "invoices") return;
   if (!ivDraft) ivM = "list";
   ivRender();
+  if (ivSrvOn()) ivSrvPull();
 }
 /* ---------------- admin shortcut ---------------- */
 (function ivAdminTab() {
@@ -2473,6 +2643,9 @@ function ivRoute() {
   ivSyncBtn();
   setTimeout(ivSyncBtn, 200);
   setTimeout(ivSyncBtn, 1200);
+  setTimeout(function () {
+    if (ivSrvOn()) ivSrvPull();
+  }, 1400);
   if (location.hash.indexOf("invoices") > 0) setTimeout(ivRoute, 120);
 })();
 
